@@ -68,8 +68,8 @@ const V={
   ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
 };
 
-const TABS=['trip','buy','eat','places','tools','list'];
-const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'trip'};
+const TABS=['buy','eat','places','tools','list','trip'];
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'buy'};
 function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
 function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
  $('countdown').textContent=i>=0?`Day ${i+1} of 7${unlocked?' · '+DAYS[i].t.split('· ')[1]:''}`:dd>0?`Bangkok & Krabi · 4–10 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
