@@ -1,0 +1,109 @@
+// Thailand pocket guide: app logic. Developed by Sharad.
+{
+const RATE0=2.9;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let rate=store.get('tg_rate',RATE0), saved=store.get('tg_saved',{}), city='All', sub={buy:'All',eat:'All',places:'All'}, shop='', fs=store.get('tg_fs',1), hc=store.get('tg_hc',false), day=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=v=>v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50;
+const n=x=>x.toLocaleString('en-IN');
+const money=(lo,hi,u)=>lo==null?'':`<div class="price"><b>฿${n(lo)}${hi&&hi!==lo?'–'+n(hi):''}</b><span>≈ ₹${n(rnd(lo*rate))}${hi&&hi!==lo?'–'+n(rnd(hi*rate)):''}</span>${u?`<span class="k" style="color:var(--mute);font-weight:400">${esc(u)}</span>`:''}</div>`;
+const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const mapA=(q,t='Map')=>`<a class="map" href="${mapUrl(q)}" target="_blank" rel="noopener" aria-label="Open ${esc(t)} in Google Maps">${PIN}${esc(t)}</a>`;
+const thBtn=(th,en)=>th?`<button class="showth" data-big="${esc(th)}" data-en="${esc(en)}" aria-label="Show ${esc(en)} in Thai, in large text">ภาษาไทย</button>`:'';
+const storesOf=b=>STORES.filter(x=>x.re.test(b.where));
+const pic=o=>o.img?`<div class="ph"><img src="img/${o.img}.jpg" alt="${esc(o.name)}" loading="lazy"></div>`:o.ill?`<div class="ph" role="img" aria-label="Drawing of ${esc(o.name)}">${ILL[o.ill]}</div>`:'';
+const isSaved=id=>!!saved[id];
+const btn=(id,name)=>`<button class="save" data-s="${id}" aria-pressed="${isSaved(id)}" aria-label="${isSaved(id)?'Remove '+esc(name)+' from':'Add '+esc(name)+' to'} my list">${isSaved(id)?'Saved ✓':'+ My list'}</button>`;
+const cityOk=c=>city==='All'||c==='Both'||c===city;
+const q=()=>$('q').value.trim().toLowerCase();
+const match=o=>!q()||JSON.stringify(o).toLowerCase().includes(q());
+const subBar=(tab,opts)=>`<div class="sub" role="group" aria-label="Filter">${['All',...opts].map(o=>`<button data-sub="${tab}" data-v="${esc(o)}" aria-pressed="${sub[tab]===o}">${esc(o)}</button>`).join('')}</div>`;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const mins=t=>{const m=t.match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+ +m[2]};
+const dayTag=d=>d?`<button class="tag" data-day="${d}" style="border:0;cursor:pointer;font-family:inherit" aria-label="Open Day ${d} of your plan">Your plan: Day ${d}</button>`:'';
+
+const V={
+ trip(){const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?0:i;}
+  const D=DAYS[day],now=new Date(),isToday=D.d===td,nm=now.getHours()*60+now.getMinutes();
+  const nextIdx=isToday?D.stops.findIndex(s=>mins(s[0])>=nm-30):-1;
+  const L=D.stops.filter(s=>!q()||JSON.stringify(s).toLowerCase().includes(q()));
+  return `<div class="days" role="group" aria-label="Choose a day">${DAYS.map((x,i)=>`<button data-day="${i+1}" aria-pressed="${i===day}" class="${x.d===td?'today':''}" aria-label="Day ${i+1}, ${x.lab} January${x.d===td?', today':''}"><b>Day ${i+1}</b>${x.lab}</button>`).join('')}</div>
+  <div class="dayhead"><h2>${esc(D.t)}</h2><p>${esc(D.s)} · ${esc(D.city)}${isToday?' · Today':''}</p></div>
+  <ol class="tl">${L.map(s=>{const o=s[3]||{},i=D.stops.indexOf(s);return `<li class="st ${i===nextIdx?'next':''} ${nextIdx>=0&&i<nextIdx?'past':''}"><div class="t">${esc(s[0])}</div><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(s[1])}" loading="lazy">`:''}<div class="cb"><h3>${esc(s[1])}</h3>${o.kid?'<div class="tags"><span class="tag v">Kids</span></div>':''}${s[2]?(o.warn?`<div class="warn">${esc(s[2])}</div>`:`<div class="row">${esc(s[2])}</div>`):''}${o.mq||o.th?`<div class="acts">${o.mq?mapA(o.mq,'Google Maps'):''}${thBtn(o.th,s[1])}</div>`:''}</div></div></li>`}).join('')||'<p class="empty">Nothing matches your search on this day.</p>'}</ol>
+  <section class="info"><h3>Flights (all non-stop)</h3>${FLIGHTS.map(f=>`<div class="trow"><b>${esc(f[1])}</b><span>${esc(f[0])}</span><small>${esc(f[2])} · ${esc(f[3])}</small></div>`).join('')}</section>
+  <section class="info"><h3>Travel-time check</h3>${TT.map(t=>`<div class="trow"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small${/Tightest/.test(t[2])?' style="color:var(--red2);font-weight:600"':''}>${esc(t[2])}</small></div>`).join('')}</section>
+  <p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences). Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
+ buy(){const cats=[...new Set(BUY.map(b=>b.cat))];const Sx=STORES.find(x=>x.k===shop);
+  const L=BUY.filter(b=>cityOk(b.city)&&(sub.buy==='All'||b.cat===sub.buy)&&(!Sx||Sx.re.test(b.where))&&match(b));
+  const counts=STORES.map(x=>[x,BUY.filter(b=>cityOk(b.city)&&x.re.test(b.where)).length]).filter(c=>c[1]>1).sort((a,b)=>b[1]-a[1]);
+  const sbar=`<div class="stores" role="group" aria-label="Filter by shop"><span>Shop at</span>${counts.map(([x,c])=>`<button data-store="${x.k}" aria-pressed="${shop===x.k}" aria-label="${esc(x.n)}, ${c} items">${esc(x.n)} <b>${c}</b></button>`).join('')}</div>`;
+  const ban=Sx?`<div class="banner"><div><h3>${esc(Sx.n)}</h3><div class="k">${L.length} item${L.length===1?'':'s'} you can buy here${sub.buy!=='All'?' in '+esc(sub.buy):''}</div></div><div class="acts">${mapA(Sx.q,'Google Maps')}<button class="go" data-store="">Clear</button></div></div>`:'';
+  return `<h2>What to buy</h2><p class="lead">Thai-made items and brands worth carrying home. Prices are tentative (Dec 2026). Pick a shop to see everything you can buy there.</p>${sbar}${subBar('buy',cats)}${ban}${q()?`<p class="found">${L.length} found</p>`:''}<div class="grid">${L.map(b=>`<article class="card">${pic(b)}<div class="b"><div class="tags"><span class="tag">${esc(b.cat)}</span>${b.hot?'<span class="tag h">Top pick</span>':''}</div><h3>${esc(b.name)}</h3><div class="k">${esc(b.br)}</div>${money(b.lo,b.hi,b.u)}<div class="row"><em>Where to buy</em>${esc(b.where)}</div><div class="row">${esc(b.tip)}</div><div class="acts">${btn(b.id,b.name)}${storesOf(b).slice(0,2).map(x=>mapA(x.q,x.n)).join('')}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>
+  <p class="note">Pictures: photos where available; the others are drawings that show the kind of product.</p>`},
+ eat(){const opts=['Veg-friendly','Kid-friendly','Not spicy'];const L=EAT.filter(e=>cityOk(e.city)&&match(e)&&(sub.eat==='All'||(sub.eat==='Veg-friendly'&&e.veg)||(sub.eat==='Kid-friendly'&&e.kid)||(sub.eat==='Not spicy'&&/Mild|None/.test(e.spice))));
+  return `<h2>What to eat</h2><p class="lead">Tap the Thai name to show it full-screen to the vendor. Say "mai phet" for not spicy.</p>${subBar('eat',opts)}${q()?`<p class="found">${L.length} found</p>`:''}<div class="grid">${L.map(e=>`<article class="card"><div class="ph" style="background:${e.col};aspect-ratio:16/7"><button class="th" lang="th" data-big="${esc(e.th)}" data-en="${esc(e.name)}" aria-label="${esc(e.name)} in Thai, show large">${e.th}</button></div><div class="b"><div class="tags"><span class="tag">${esc(e.city==='Both'?'Bangkok & Krabi':e.city)}</span><span class="tag ${/hot/i.test(e.spice)?'h':''}">Spice: ${esc(e.spice)}</span>${e.veg?'<span class="tag v">Veg option</span>':''}${e.kid?'<span class="tag v">Kids</span>':''}</div><h3>${esc(e.name)}</h3><div class="row">${esc(e.what)}</div>${money(e.lo,e.hi,e.u||'per plate')}<div class="row"><em>Where to eat</em>${esc(e.where)}</div><div class="acts">${btn(e.id,e.name)}${e.mq?mapA(e.mq):''}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ places(){const types=[...new Set(PLACES.map(p=>p.type))];const L=PLACES.filter(p=>cityOk(p.city)&&(sub.places==='All'||p.type===sub.places)&&match(p));
+  return `<h2>Places &amp; shops</h2><p class="lead">In the order of your trip. Fees are for foreigners. "ภาษาไทย" shows the name in Thai for drivers.</p>${subBar('places',types)}${q()?`<p class="found">${L.length} found</p>`:''}<div class="grid">${L.map(p=>`<article class="card">${pic(p)}<div class="b"><div class="tags"><span class="tag">${esc(p.city)}</span><span class="tag">${esc(p.type)}</span>${p.kid?'<span class="tag v">Kids</span>':''}${dayTag(p.day)}</div><h3>${esc(p.name)}</h3>${p.fee?money(p.fee,p.fee,'entry'):''}<div class="row"><em>When</em>${esc(p.info)}</div><div class="row">${esc(p.tip)}</div><div class="acts">${btn(p.id,p.name)}${mapA(p.mq,'Google Maps')}${thBtn(p.th,p.name)}${p.st?`<button class="go" data-store="${p.st}" data-goto="buy">What to buy here</button>`:''}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ tools(){return `<h2>Trip tools</h2>
+  <section class="tool"><h3>Baht ⇄ Rupee</h3><div class="conv"><div><label for="thb">Thai baht ฿</label><input id="thb" type="number" inputmode="decimal" value="100"></div><div><label for="inr">Indian rupees ₹</label><input id="inr" type="number" inputmode="decimal"></div></div>
+  <div class="quick">${[20,100,500,1000,2000,5000].map(v=>`<button data-amt="${v}">฿${n(v)}</button>`).join('')}</div>
+  <div class="rate"><label for="rate">Rate: ฿1 = ₹</label><input id="rate" type="number" step="0.01" inputmode="decimal" value="${rate}"><span>Change it to your forex card rate; every price in the app follows it.</span></div></section>
+  <section class="tool"><h3>Show the driver</h3><p class="note" style="margin-top:0">Tap a place to show its Thai name full-screen.</p><div class="quick">${DEST.map(d=>`<button data-big="${esc(d[1])}" data-en="${esc(d[0])}">${esc(d[0])}</button>`).join('')}</div></section>
+  <section class="tool"><h3>Emergency numbers</h3><div class="em">${EMER.map(e=>`<a href="tel:${e[0].replace(/\s/g,'')}"><b>${e[0]}</b>${esc(e[1])}<div class="note">${esc(e[2])}</div></a>`).join('')}</div></section>
+  <section class="tool"><h3>Useful Thai phrases</h3><p class="note" style="margin-top:0">Tap a phrase to show it large.</p><div class="phr">${PHRASES.map(p=>`<button data-big="${esc(p[1])}" data-en="${esc(p[0])}"><span class="en">${esc(p[0])}</span><span class="thai" lang="th">${p[1]}</span><span class="say">${esc(p[2])}</span></button>`).join('')}</div></section>
+  <section class="tool"><h3>Tips</h3><ul class="tips">${TIPS.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+  <section class="tool set"><h3>Display</h3><label>Text size</label><div class="seg" role="group" aria-label="Text size">${[[1,'Normal'],[1.15,'Large'],[1.3,'Extra large']].map(([v,l])=>`<button data-fs="${v}" aria-pressed="${fs===v}">${l}</button>`).join('')}</div><label>Contrast</label><div class="seg" role="group" aria-label="Contrast">${[[false,'Standard'],[true,'High contrast']].map(([v,l])=>`<button data-hc="${v}" aria-pressed="${hc===v}">${l}</button>`).join('')}</div><p class="note">Dark mode follows your phone's setting. The app works offline; your list and settings stay on this phone.</p></section>`},
+ list(){const all=[...BUY,...EAT,...PLACES].filter(o=>saved[o.id]);
+  const b=all.filter(o=>o.id[0]==='b'),left=b.filter(o=>!saved[o.id].done),qy=o=>saved[o.id].q||1;
+  const lo=left.reduce((s,o)=>s+o.lo*qy(o),0),hi=left.reduce((s,o)=>s+o.hi*qy(o),0);
+  const row=o=>{const isB=o.id[0]==='b';return `<div class="li ${saved[o.id].done?'done':''}"><input type="checkbox" data-done="${o.id}" ${saved[o.id].done?'checked':''} aria-label="Done: ${esc(o.name)}"><div><div class="tt">${esc(o.name)}</div><div class="k">${esc(o.where||o.info||'')}</div></div><div class="r">${isB?`<div class="qty"><button data-qty="${o.id}" data-d="-1" aria-label="One less ${esc(o.name)}">−</button><span>${qy(o)}</span><button data-qty="${o.id}" data-d="1" aria-label="One more ${esc(o.name)}">+</button></div>`:''}${o.mq?`<a class="map" href="${mapUrl(o.mq)}" target="_blank" rel="noopener" aria-label="Map of ${esc(o.name)}">${PIN}</a>`:''}<button class="x" data-s="${o.id}" aria-label="Remove ${esc(o.name)}">×</button></div></div>`};
+  const grp=(t,arr)=>arr.length?`<h3 style="margin:14px 0 8px">${t}</h3>`+arr.map(row).join(''):'';
+  return `<h2>My list</h2><p class="lead">Tick things off as you go. Use − / + to set how many of each gift you need.</p>
+  ${b.length?`<div class="sum"><div>Still to buy (${left.reduce((s,o)=>s+qy(o),0)} pieces)<b>฿${n(lo)}–${n(hi)}</b></div><div style="text-align:end;font-size:18px">≈ ₹${n(rnd(lo*rate))}–${n(rnd(hi*rate))}</div></div>`:''}
+  ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
+};
+
+const TABS=['trip','buy','eat','places','tools','list'];
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'trip'};
+function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
+function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
+ $('countdown').textContent=i>=0?`Day ${i+1} of 7 · ${DAYS[i].t.split('· ')[1]}`:dd>0?`Bangkok & Krabi · 4–10 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
+function render(){const t=tab();$('view').innerHTML=V[t]();
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('cities').style.display=['trip','tools','list'].includes(t)?'none':'';
+ const c=Object.keys(saved).length,el=$('cnt');el.hidden=!c;el.textContent=c;
+ if(t==='tools')conv('thb');}
+function conv(from){const T=$('thb'),I=$('inr');if(!T)return;
+ if(from==='thb')I.value=T.value===''?'':Math.round(+T.value*rate*100)/100;else T.value=I.value===''?'':Math.round(+I.value/rate*100)/100;}
+let lastFocus=null;
+function big(th,en){lastFocus=document.activeElement;$('bigT').textContent=th;$('bigE').textContent=en;$('big').classList.add('on');$('bigX').focus();}
+function closeBig(){$('big').classList.remove('on');lastFocus?.focus?.();}
+
+$('cities').innerHTML=['All','Bangkok','Krabi'].map(c=>`<button class="chip" data-city="${c}" aria-pressed="${c===city}">${c}</button>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='bigX')return closeBig();
+ if(d.big)return big(d.big,d.en||'');
+ if(d.city){city=d.city;document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city));render();}
+ else if(d.day){day=+d.day-1;if(tab()!=='trip')location.hash='trip';else render();scrollTo(0,0);}
+ else if('store' in d){shop=d.store;if(d.goto){sub.buy='All';location.hash='buy';}render();scrollTo(0,0);}
+ else if(d.sub){sub[d.sub]=d.v;render();}
+ else if(d.qty){const s=saved[d.qty];if(s){s.q=Math.max(1,(s.q||1)+ +d.d);store.set('tg_saved',saved);render();}}
+ else if(d.s){const id=d.s;if(saved[id])delete saved[id];else saved[id]={done:false,at:Date.now(),q:1};store.set('tg_saved',saved);render();}
+ else if(d.amt){$('thb').value=d.amt;conv('thb');}
+ else if(d.fs){fs=+d.fs;store.set('tg_fs',fs);applyDisplay();render();}
+ else if(d.hc){hc=d.hc==='true';store.set('tg_hc',hc);applyDisplay();render();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('big').classList.contains('on'))closeBig();});
+document.addEventListener('change',e=>{const d=e.target.dataset.done;if(d&&saved[d]){saved[d].done=e.target.checked;store.set('tg_saved',saved);render();}});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='q')render();
+ else if(id==='thb'||id==='inr')conv(id);
+ else if(id==='rate'){const v=+e.target.value;if(v>0){rate=v;store.set('tg_rate',rate);conv('thb');}}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+window.tgBack=()=>{if($('big').classList.contains('on')){closeBig();return true}return false};
+addEventListener('claude:export',e=>e.detail?.setRows?.('#view',[...DAYS.flatMap((D,i)=>D.stops.map(s=>({Section:'Trip Day '+(i+1),Time:s[0],Item:s[1],Note:s[2]}))),...BUY.map(b=>({Section:'Buy',Item:b.name,Brands:b.br,Where:b.where,Price:`฿${b.lo}–${b.hi}`})),...EAT.map(x=>({Section:'Eat',Item:x.name,Thai:x.th,Where:x.where,Price:`฿${x.lo}–${x.hi}`})),...PLACES.map(p=>({Section:'Places',Item:p.name,City:p.city,When:p.info,Tip:p.tip}))]));
+applyDisplay();header();render();
+setInterval(()=>{header();if(tab()==='trip'&&!document.activeElement?.matches?.('input'))render();},60000);
+}
