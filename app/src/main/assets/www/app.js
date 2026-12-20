@@ -2,6 +2,8 @@
 {
 const RATE0=2.9;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hsh=t=>{let h=5381;for(const c of t)h=(h*33+c.charCodeAt(0))>>>0;return h};
+const LOCK=hsh('sis');let unlocked=false;
 let rate=store.get('tg_rate',RATE0), saved=store.get('tg_saved',{}), city='All', sub={buy:'All',eat:'All',places:'All'}, shop='', fs=store.get('tg_fs',1), hc=store.get('tg_hc',false), day=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +27,8 @@ const mins=t=>{const m=t.match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m
 const dayTag=d=>d?`<button class="tag" data-day="${d}" style="border:0;cursor:pointer;font-family:inherit" aria-label="Open Day ${d} of your plan">Your plan: Day ${d}</button>`:'';
 
 const V={
- trip(){const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?0:i;}
+ trip(){if(!unlocked)return `<section class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h2>Trip plan is locked</h2><p class="lead">Enter the password to see the day-by-day plan and flights.</p><form id="lockf"><label for="pw">Password</label><input id="pw" type="password" autocomplete="off" autocapitalize="none" required><button class="go" type="submit">Unlock</button><p id="pwerr" class="pwerr" role="alert"></p></form></section>`;
+  const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?0:i;}
   const D=DAYS[day],now=new Date(),isToday=D.d===td,nm=now.getHours()*60+now.getMinutes();
   const nextIdx=isToday?D.stops.findIndex(s=>mins(s[0])>=nm-30):-1;
   const L=D.stops.filter(s=>!q()||JSON.stringify(s).toLowerCase().includes(q()));
@@ -34,7 +37,7 @@ const V={
   <ol class="tl">${L.map(s=>{const o=s[3]||{},i=D.stops.indexOf(s);return `<li class="st ${i===nextIdx?'next':''} ${nextIdx>=0&&i<nextIdx?'past':''}"><div class="t">${esc(s[0])}</div><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(s[1])}" loading="lazy">`:''}<div class="cb"><h3>${esc(s[1])}</h3>${o.kid?'<div class="tags"><span class="tag v">Kids</span></div>':''}${s[2]?(o.warn?`<div class="warn">${esc(s[2])}</div>`:`<div class="row">${esc(s[2])}</div>`):''}${o.mq||o.th?`<div class="acts">${o.mq?mapA(o.mq,'Google Maps'):''}${thBtn(o.th,s[1])}</div>`:''}</div></div></li>`}).join('')||'<p class="empty">Nothing matches your search on this day.</p>'}</ol>
   <section class="info"><h3>Flights (all non-stop)</h3>${FLIGHTS.map(f=>`<div class="trow"><b>${esc(f[1])}</b><span>${esc(f[0])}</span><small>${esc(f[2])} · ${esc(f[3])}</small></div>`).join('')}</section>
   <section class="info"><h3>Travel-time check</h3>${TT.map(t=>`<div class="trow"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small${/Tightest/.test(t[2])?' style="color:var(--red2);font-weight:600"':''}>${esc(t[2])}</small></div>`).join('')}</section>
-  <p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences). Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
+  <button class="save" data-relock="1" style="margin-top:6px">Lock trip plan</button><p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences). Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
  buy(){const cats=[...new Set(BUY.map(b=>b.cat))];const Sx=STORES.find(x=>x.k===shop);
   const L=BUY.filter(b=>cityOk(b.city)&&(sub.buy==='All'||b.cat===sub.buy)&&(!Sx||Sx.re.test(b.where))&&match(b));
   const counts=STORES.map(x=>[x,BUY.filter(b=>cityOk(b.city)&&x.re.test(b.where)).length]).filter(c=>c[1]>1).sort((a,b)=>b[1]-a[1]);
@@ -69,7 +72,7 @@ const TABS=['trip','buy','eat','places','tools','list'];
 const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'trip'};
 function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
 function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
- $('countdown').textContent=i>=0?`Day ${i+1} of 7 · ${DAYS[i].t.split('· ')[1]}`:dd>0?`Bangkok & Krabi · 4–10 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
+ $('countdown').textContent=i>=0?`Day ${i+1} of 7${unlocked?' · '+DAYS[i].t.split('· ')[1]:''}`:dd>0?`Bangkok & Krabi · 4–10 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
 function render(){const t=tab();$('view').innerHTML=V[t]();
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('cities').style.display=['trip','tools','list'].includes(t)?'none':'';
@@ -85,6 +88,7 @@ $('cities').innerHTML=['All','Bangkok','Krabi'].map(c=>`<button class="chip" dat
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='bigX')return closeBig();
  if(d.big)return big(d.big,d.en||'');
+ if(d.relock){unlocked=false;header();render();scrollTo(0,0);return;}
  if(d.city){city=d.city;document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city));render();}
  else if(d.day){day=+d.day-1;if(tab()!=='trip')location.hash='trip';else render();scrollTo(0,0);}
  else if('store' in d){shop=d.store;if(d.goto){sub.buy='All';location.hash='buy';}render();scrollTo(0,0);}
@@ -95,6 +99,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.fs){fs=+d.fs;store.set('tg_fs',fs);applyDisplay();render();}
  else if(d.hc){hc=d.hc==='true';store.set('tg_hc',hc);applyDisplay();render();}
 });
+document.addEventListener('submit',e=>{if(e.target.id!=='lockf')return;e.preventDefault();const p=$('pw');if(hsh(p.value.trim().toLowerCase())===LOCK){unlocked=true;header();render();}else{p.value='';$('pwerr').textContent='Wrong password. Try again.';p.focus();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('big').classList.contains('on'))closeBig();});
 document.addEventListener('change',e=>{const d=e.target.dataset.done;if(d&&saved[d]){saved[d].done=e.target.checked;store.set('tg_saved',saved);render();}});
 document.addEventListener('input',e=>{const id=e.target.id;
@@ -103,7 +108,7 @@ document.addEventListener('input',e=>{const id=e.target.id;
  else if(id==='rate'){const v=+e.target.value;if(v>0){rate=v;store.set('tg_rate',rate);conv('thb');}}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 window.tgBack=()=>{if($('big').classList.contains('on')){closeBig();return true}return false};
-addEventListener('claude:export',e=>e.detail?.setRows?.('#view',[...DAYS.flatMap((D,i)=>D.stops.map(s=>({Section:'Trip Day '+(i+1),Time:s[0],Item:s[1],Note:s[2]}))),...BUY.map(b=>({Section:'Buy',Item:b.name,Brands:b.br,Where:b.where,Price:`฿${b.lo}–${b.hi}`})),...EAT.map(x=>({Section:'Eat',Item:x.name,Thai:x.th,Where:x.where,Price:`฿${x.lo}–${x.hi}`})),...PLACES.map(p=>({Section:'Places',Item:p.name,City:p.city,When:p.info,Tip:p.tip}))]));
+addEventListener('claude:export',e=>e.detail?.setRows?.('#view',[...(unlocked?DAYS:[]).flatMap((D,i)=>D.stops.map(s=>({Section:'Trip Day '+(i+1),Time:s[0],Item:s[1],Note:s[2]}))),...BUY.map(b=>({Section:'Buy',Item:b.name,Brands:b.br,Where:b.where,Price:`฿${b.lo}–${b.hi}`})),...EAT.map(x=>({Section:'Eat',Item:x.name,Thai:x.th,Where:x.where,Price:`฿${x.lo}–${x.hi}`})),...PLACES.map(p=>({Section:'Places',Item:p.name,City:p.city,When:p.info,Tip:p.tip}))]));
 applyDisplay();header();render();
 setInterval(()=>{header();if(tab()==='trip'&&!document.activeElement?.matches?.('input'))render();},60000);
 }
