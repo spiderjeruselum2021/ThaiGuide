@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thailand pocket guide</title>
+<meta name="claude:search" content="A phone-first travel guide app for Bangkok and Krabi. Browse what to buy with photos, brands, where to buy and prices in baht and rupees, Thai dishes to eat, places and markets to visit, and tools such as a currency converter, Thai phrases and emergency numbers. Save items to a personal shopping and food list. Deep temple red and marigold colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17100e);--card:light-dark(#ffffff,#241a17);--ink:light-dark(#21150f,#f6ece2);--mute:light-dark(#6d5b50,#bba99c);--red:#8e1b24;--red2:light-dark(#8e1b24,#c2414b);--gold:#e8a317;--line:light-dark(#eadccb,#3a2c27);--ok:light-dark(#2e6b3a,#7fcf8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sarabun,"Prompt",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.btn,nav,.chip{font-family:Prompt,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:18px 16px 14px;position:relative;overflow:hidden}
+header .in{max-width:1000px;margin:auto;position:relative}
+header h1{margin:0;font-size:clamp(28px,7vw,44px);line-height:1.05;font-weight:700}
+header p{margin:6px 0 14px;color:#ffe2a8;font-size:15px}
+header svg{position:absolute;right:-6px;top:-4px;width:120px;opacity:.9}
+header h1,header p{padding-right:110px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar input{flex:1 1 200px;height:44px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#21150f}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1700;font-weight:600}
+</style>
+<header>
+ <div class="in">
+  <svg viewBox="0 0 160 120" aria-hidden="true"><g fill="#e8a317"><path d="M80 4l6 22h-12z"/><path d="M64 40c0-10 7-14 16-14s16 4 16 14z"/><rect x="58" y="40" width="44" height="8" rx="2"/><path d="M50 48h60l-6 14H56z"/><rect x="46" y="62" width="68" height="8" rx="2"/><path d="M40 70h80l-6 18H46z"/><rect x="34" y="88" width="92" height="10" rx="2"/><path d="M30 98h100v20H30z" opacity=".5"/></g></svg>
+  <h1>Thailand<br>pocket guide</h1>
+  <p>Bangkok &amp; Krabi · what to buy, eat and see, with ฿ and ₹ prices</p>
+  <div class="bar">
+   <input id="q" type="search" placeholder="Search silk, pad thai, Chatuchak…" aria-label="Search">
+   <div class="chips" id="cities"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:14px 16px}
+.sub{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.sub button{flex:none;height:38px;padding:0 13px;border-radius:19px;border:1px solid var(--line);background:var(--card);font-size:14px;cursor:pointer;font-family:Prompt,sans-serif}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:26px;line-height:1.1;margin:6px 0 4px}
+.lead{color:var(--mute);margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background:var(--line);display:grid;place-items:center;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .th{font-family:Sarabun,sans-serif;font-size:40px;font-weight:600;color:#fff;padding:10px;text-align:center;line-height:1.1}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:18px;line-height:1.2}
+.card .k{font-size:13px;color:var(--mute)}
+.price{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.price b{font-family:Prompt,sans-serif;font-size:17px}
+.price span{color:var(--ok);font-weight:600}
+.row{font-size:14.5px}
+.row em{font-style:normal;color:var(--mute);font-size:13px;display:block}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:10px;background:light-dark(#fbefd9,#3a2a18);color:light-dark(#7a4b00,#f3c77a)}
+.tag.v{background:light-dark(#e3f2e5,#1f3524);color:var(--ok)}
+.tag.h{background:light-dark(#fde3e3,#3d1c1e);color:var(--red2)}
+.save{margin-top:auto;align-self:flex-start;height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--red2);background:transparent;color:var(--red2);font-weight:600;cursor:pointer;font-family:Prompt,sans-serif;font-size:14px}
+.save[aria-pressed=true]{background:var(--red2);color:#fff}
+.empty{padding:30px 0;color:var(--mute);text-align:center}
+</style>
+<main id="view" aria-live="polite"></main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;color:var(--mute);text-decoration:none;font-size:12.5px;min-height:56px}
+nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a[aria-current=page]{color:var(--red2);font-weight:600}
+nav .n{position:absolute;margin-left:22px;margin-top:-2px;background:var(--gold);color:#2a1700;border-radius:9px;font-size:11px;padding:0 5px;font-weight:700}
+</style>
+<nav id="nav">
+ <a href="#buy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Buy</a>
+ <a href="#eat"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>Eat</a>
+ <a href="#places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places</a>
+ <a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9.5c0-1.5 1.3-2 3-2s3 .7 3 2-1.5 2-3 2.3-3 .9-3 2.2 1.3 2 3 2 3-.6 3-2M12 5.5v13"/></svg>Tools</a>
+ <a href="#list"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>My list<span class="n" id="cnt" hidden></span></a>
+</nav>
+
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.tool h3{margin:0 0 10px;font-size:19px}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.conv label{font-size:13px;color:var(--mute);display:block}
+.conv input{width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:22px;font-family:Prompt,sans-serif}
+.rate{margin-top:10px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rate input{width:90px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick button{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.ph-list{display:grid;gap:8px}
+.ph-list div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ph-list .en{font-weight:600}
+.ph-list .thai{font-size:20px;text-align:end;grid-row:span 2}
+.ph-list .say{color:var(--red2);font-size:14.5px}
+.em{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.em a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:inherit;text-decoration:none}
+.em b{font-family:Prompt,sans-serif;font-size:22px;color:var(--red2);display:block}
+.tips li{margin-bottom:6px}
+.sum{background:var(--red);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.sum b{font-family:Prompt,sans-serif;font-size:24px;display:block}
+.li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.li input{width:26px;height:26px;accent-color:var(--red2)}
+.li.done .t{text-decoration:line-through;color:var(--mute)}
+.li .x{height:40px;width:40px;border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+
+<script>
+{
+const RATE0=2.9;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let rate=store.get('tg_rate',RATE0), saved=store.get('tg_saved',{}), city='All', sub={buy:'All',eat:'All',places:'All'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=v=>v<100?Math.round(v/5)*5:v<1000?Math.round(v/10)*10:Math.round(v/50)*50;
+const n=x=>x.toLocaleString('en-IN');
+const money=(lo,hi)=>lo==null?'':`<div class="price"><b>฿${n(lo)}${hi&&hi!==lo?'–'+n(hi):''}</b><span>₹${n(rnd(lo*rate))}${hi&&hi!==lo?'–'+n(rnd(hi*rate)):''}</span></div>`;
+
+// ---------- DATA ----------
+const BUY=[
+ {id:'b1',cat:'Food & snacks',name:'Thai iced tea mix',br:'ChaTraMue (Number One Brand)',where:'Big C, Tops, Gourmet Market, 7-Eleven',lo:100,hi:180,u:'per 400 g pack',tip:'Red & gold packs of Thai tea leaves; green tea latte mix too.',city:'Both',img:''},
+ {id:'b2',cat:'Food & snacks',name:'Crispy seaweed snacks',br:'Tao Kae Noi',where:'7-Eleven, Big C, MBK food floor',lo:30,hi:70,u:'per pack',tip:'Original, Hot & Spicy, Tom Yum, Grilled Squid flavours.',city:'Both'},
+ {id:'b3',cat:'Food & snacks',name:'Curry pastes & kits',br:'Mae Ploy, Lobo, Blue Elephant',where:'Big C, Tops; Blue Elephant at Gourmet Market',lo:40,hi:200,u:'per tub / kit',tip:'Green, Red, Panang, Massaman pastes; Tom Yum soup packs. Pack in checked bag.',city:'Both'},
+ {id:'b4',cat:'Food & snacks',name:'Coated peanuts & squid',br:'Koh-Kae, Bento',where:'7-Eleven, Big C',lo:20,hi:50,u:'per pack',tip:'Coconut / wasabi / tom yum peanuts; sweet & spicy squid strips.',city:'Both'},
+ {id:'b5',cat:'Food & snacks',name:'Dried mango & durian chips',br:'Doi Kham, Kunna',where:'Big C, Gourmet Market, King Power, Chatuchak',lo:100,hi:450,u:'per pack',tip:'Low-sugar soft-dried mango; freeze-dried durian costs more.',city:'Both',img:'snacks'},
+ {id:'b6',cat:'Food & snacks',name:'Coconut rolls & sweets',br:'Local brands',where:'Big C, Chatuchak, MBK',lo:50,hi:150,u:'per box',tip:'Coconut rolls, tamarind sweets, local confectionery.',city:'Both'},
+ {id:'b7',cat:'Food & snacks',name:'Instant noodles & sauces',br:'Mama, Maepranom, Pantai',where:'Big C, 7-Eleven',lo:6,hi:60,u:'noodles from ฿6',tip:'Mama Tom Yum Kung noodles, sweet chilli paste, fish sauce.',city:'Both'},
+ {id:'b8',cat:'Beauty & spa',name:'Herbal inhalers (Ya Dom)',br:'Hong Thai, Poy-Sian, Peppermint Field',where:'7-Eleven, Boots, Watsons, pharmacies, MBK',lo:15,hi:60,u:'each, cheaper by the dozen',tip:'Cheap, very Thai and the easiest small gift.',city:'Both',img:'inhaler',hot:1},
+ {id:'b9',cat:'Beauty & spa',name:'Balms, oils & compresses',br:'Tiger Balm, Siang Pure, Counterpain, Wat Pho',where:'Pharmacies, 7-Eleven, Wat Pho shop, Chatuchak',lo:40,hi:200,u:'per item',tip:'Menthol oil, muscle rub, herbal compress balls, massage oils.',city:'Both',img:'spa'},
+ {id:'b10',cat:'Beauty & spa',name:'Face powder & sunscreen',br:'Srichand, Mistine, 4U2',where:'Watsons, Boots, Eveandboy, Big C',lo:80,hi:350,u:'per item',tip:'Srichand oil-control powder, Mistine Aqua Base UV sunscreen.',city:'Both'},
+ {id:'b11',cat:'Beauty & spa',name:'Herbal soaps & creams',br:'Madame Heng, K.Brothers, SnailWhite',where:'Watsons, Boots, Big C',lo:25,hi:1000,u:'soap ฿25–60; creams more',tip:'Madame Heng herbal soap, rice milk bars, SnailWhite creams.',city:'Both'},
+ {id:'b12',cat:'Beauty & spa',name:'Panpuri fragrance & skincare',br:'Panpuri',where:'Own stores: ICONSIAM, Siam Paragon, CentralWorld',lo:800,hi:3500,u:'per item / set',tip:'Luxury Thai brand; Siamese Water range is the classic gift.',city:'Bangkok',img:'panpuri',hot:1},
+ {id:'b13',cat:'Beauty & spa',name:'HARNN spa products',br:'HARNN, Thann, Erb',where:'ICONSIAM, Siam Paragon, Emporium',lo:500,hi:3000,u:'per item / set',tip:'Natural soaps, aromatherapy oils, spa gift sets.',city:'Bangkok',img:'harnn'},
+ {id:'b14',cat:'Fashion',name:'Thai silk scarf',br:'Jim Thompson, Queen Thai Silk',where:'Jim Thompson stores (Surawong, Siam Paragon, ICONSIAM); Chatuchak for market silk',lo:800,hi:5000,u:'market ฿800–1,500; Jim Thompson ฿1,900+',tip:'Genuine silk feels textured, not slick like polyester.',city:'Bangkok',img:'silk',hot:1},
+ {id:'b15',cat:'Fashion',name:'Jim Thompson bags & accessories',br:'Jim Thompson',where:'Jim Thompson stores, ICONSIAM, airport',lo:1500,hi:6000,u:'per item',tip:'Printed silk/cotton bags, pouches, ties.',city:'Bangkok',img:'jimthompson'},
+ {id:'b16',cat:'Fashion',name:'Muay Thai shorts & gear',br:'YOKKAO, Fairtex, Boon',where:'Brand stores, malls; generic at MBK, Chatuchak',lo:300,hi:2500,u:'generic ฿300–600; branded ฿1,500+',tip:'Shorts, hand wraps, gloves, training wear.',city:'Both',img:'yokkao',hot:1},
+ {id:'b17',cat:'Fashion',name:'Elephant pants & resort wear',br:'Unbranded',where:'Chatuchak, Pratunam, night markets (Krabi too)',lo:100,hi:300,u:'per piece, after bargaining',tip:'Handy for temples too (legs must be covered).',city:'Both'},
+ {id:'b18',cat:'Fashion',name:'Rattan & straw bags',br:'Artisan stalls',where:'Chatuchak, ICONSIAM (SOOKSIAM)',lo:300,hi:1500,u:'per bag',tip:'Rattan, water hyacinth, bamboo totes with leather straps.',city:'Bangkok'},
+ {id:'b19',cat:'Fashion',name:'Tailored suit or shirt',br:'Sukhumvit / Silom tailors',where:'Tailors on Sukhumvit and Silom roads',lo:8000,hi:20000,u:'suit; shirt ฿1,000–2,500',tip:'Needs 48–72 hours and 2–3 fittings: order on day 1.',city:'Bangkok'},
+ {id:'b20',cat:'Fashion',name:'Thai designer bags & shoes',br:'Greyhound Original, Jaspal, Lyn',where:'Siam Paragon, CentralWorld, Siam Center',lo:1000,hi:5000,u:'per item',tip:'Contemporary Bangkok labels.',city:'Bangkok'},
+ {id:'b21',cat:'Home & crafts',name:'Benjarong porcelain',br:'Craft workshops',where:'ICONSIAM (SOOKSIAM), Chatuchak, River City',lo:300,hi:5000,u:'small cup to lidded jar',tip:'Hand-painted five-colour porcelain, often gold-trimmed. Pack in hand luggage.',city:'Bangkok',img:'benjarong',hot:1},
+ {id:'b22',cat:'Home & crafts',name:'Celadon ceramics',br:'Siam Celadon',where:'Chatuchak, ICONSIAM, Siam Celadon stores',lo:150,hi:2000,u:'per piece',tip:'Jade-green glazed tableware.',city:'Bangkok',img:'celadon'},
+ {id:'b23',cat:'Home & crafts',name:'Silver & nielloware',br:'Craft shops',where:'ICONSIAM, River City, Chatuchak',lo:500,hi:5000,u:'jewellery to decor',tip:'Silver with black niello designs; check for a 925 stamp.',city:'Bangkok',img:'silver'},
+ {id:'b24',cat:'Home & crafts',name:'NaRaYa quilted bags',br:'NaRaYa',where:'NaRaYa stores (CentralWorld, Siam Paragon), MBK',lo:100,hi:800,u:'per item',tip:'Bow pouches and travel totes; great value gifts.',city:'Bangkok'},
+ {id:'b25',cat:'Home & crafts',name:'Teak & acacia kitchenware',br:'Chabatree, craft stalls',where:'Chatuchak, ICONSIAM',lo:150,hi:800,u:'per item',tip:'Salad bowls, trays, carved elephants.',city:'Bangkok'},
+ {id:'b26',cat:'Home & crafts',name:'Hill-tribe embroidery',br:'Artisan stalls',where:'Chatuchak, ICONSIAM (SOOKSIAM)',lo:100,hi:1000,u:'per item',tip:'Hmong and Karen cushion covers, purses.',city:'Bangkok'},
+ {id:'b27',cat:'Tech',name:'Phone cases & cables',br:'Mixed brands',where:'MBK Center 4th floor, Fortune Town',lo:100,hi:500,u:'per item',tip:'Cases, tempered glass, GaN chargers.',city:'Bangkok'},
+ {id:'b28',cat:'Tech',name:'Audio & gadgets',br:'Mixed brands',where:'Munkong Gadget, Power Buy, Apple Central World',lo:1000,hi:10000,u:'compare with India first',tip:'IEMs, DACs, speakers. Often not cheaper than India.',city:'Bangkok'}
+];
+const EAT=[
+ {id:'e1',name:'Pad Thai',th:'ผัดไทย',what:'Stir-fried rice noodles with egg, tamarind, peanuts and lime; prawns or tofu.',where:'Street stalls everywhere; Thipsamai (Maha Chai Rd, Bangkok) is the famous one',lo:60,hi:150,spice:'Mild',veg:1,kid:1,city:'Both',col:'#c0661a'},
+ {id:'e2',name:'Tom Yum Goong',th:'ต้มยำกุ้ง',what:'Hot and sour prawn soup with lemongrass, galangal and lime leaf.',where:'Any Thai restaurant; seafood places in Krabi',lo:100,hi:300,spice:'Hot',city:'Both',col:'#b8321f'},
+ {id:'e3',name:'Green curry',th:'แกงเขียวหวาน',what:'Coconut curry with Thai basil and aubergine; chicken, beef or tofu. Eat with rice.',where:'Restaurants and food courts (MBK, ICONSIAM, Terminal 21)',lo:60,hi:200,spice:'Medium–hot',veg:1,city:'Both',col:'#3f7a2e'},
+ {id:'e4',name:'Massaman curry',th:'แกงมัสมั่น',what:'Mild, rich curry with potato, peanuts and warm spices. Closest to Indian taste.',where:'Most restaurants',lo:80,hi:250,spice:'Mild',veg:1,kid:1,city:'Both',col:'#8a4a1d'},
+ {id:'e5',name:'Som Tam',th:'ส้มตำ',what:'Pounded green papaya salad with lime, chilli, peanuts. Ask for less chilli.',where:'Street carts, Isaan restaurants',lo:50,hi:100,spice:'Hot',veg:1,city:'Both',col:'#6e9a2f'},
+ {id:'e6',name:'Khao Man Gai',th:'ข้าวมันไก่',what:'Poached chicken on garlic rice with ginger-soy sauce and broth.',where:'Go-Ang Pratunam (pink-uniform stall), food courts',lo:50,hi:100,spice:'Mild',kid:1,city:'Bangkok',col:'#c89a3a'},
+ {id:'e7',name:'Pad Kra Pao',th:'ผัดกะเพรา',what:'Holy basil stir-fry with minced chicken or pork, rice and fried egg.',where:'Street stalls, 7-Eleven ready meals',lo:60,hi:100,spice:'Medium–hot',city:'Both',col:'#5a6b1f'},
+ {id:'e8',name:'Fried rice',th:'ข้าวผัด',what:'Thai fried rice; try pineapple fried rice. Safe choice for kids.',where:'Everywhere',lo:50,hi:150,spice:'Mild',veg:1,kid:1,city:'Both',col:'#d29a2b'},
+ {id:'e9',name:'Boat noodles',th:'ก๋วยเตี๋ยวเรือ',what:'Small, rich bowls of beef or pork noodle soup; order several.',where:'Boat Noodle Alley, Victory Monument',lo:20,hi:40,u:'per small bowl',spice:'Medium',city:'Bangkok',col:'#6b2a1a'},
+ {id:'e10',name:'Mango sticky rice',th:'ข้าวเหนียวมะม่วง',what:'Sweet ripe mango with coconut sticky rice. The must-try dessert.',where:'Mae Varee (Thong Lo), night markets, Krabi markets',lo:80,hi:150,spice:'None',veg:1,kid:1,city:'Both',col:'#e8a317'},
+ {id:'e11',name:'Coconut ice cream',th:'ไอศกรีมกะทิ',what:'Coconut ice cream served in a coconut shell with toppings.',where:'Chatuchak, Krabi Walking Street',lo:40,hi:80,spice:'None',veg:1,kid:1,city:'Both',col:'#9a8a6a'},
+ {id:'e12',name:'Thai iced tea',th:'ชาเย็น',what:'Sweet orange milk tea over ice. Ask "wan noi" for less sugar.',where:'Street carts, cafés, 7-Eleven',lo:25,hi:60,spice:'None',veg:1,kid:1,city:'Both',col:'#d9762b'},
+ {id:'e13',name:'Banana roti',th:'โรตีกล้วย',what:'Crispy pan-fried roti with banana, egg and condensed milk.',where:'Night markets, Ao Nang beach road carts',lo:40,hi:80,spice:'None',veg:1,kid:1,city:'Both',col:'#b07a2a'},
+ {id:'e14',name:'Moo Ping',th:'หมูปิ้ง',what:'Sweet grilled pork skewers with sticky rice; a breakfast favourite. (Pork.)',where:'Morning street carts',lo:10,hi:20,u:'per stick',spice:'Mild',kid:1,city:'Both',col:'#8e3b1b'},
+ {id:'e15',name:'Grilled seafood',th:'อาหารทะเลย่าง',what:'Pick fresh fish, prawns, squid or crab and have it grilled. Agree the price by weight first.',where:'Krabi Town Walking Street (Fri–Sun), Ao Nang Landmark Night Market (nightly)',lo:300,hi:1500,u:'per plate / kg',spice:'Mild + dips',city:'Krabi',col:'#1f5a7a'},
+ {id:'e16',name:'Southern yellow curry',th:'แกงเหลือง',what:'Very spicy, sour turmeric fish curry from southern Thailand.',where:'Local restaurants in Krabi Town',lo:80,hi:180,spice:'Very hot',city:'Krabi',col:'#d4a20f'},
+ {id:'e17',name:'Khanom Jeen',th:'ขนมจีน',what:'Fresh rice noodles with curry and a pile of herbs; southern breakfast.',where:'Morning markets, Krabi Town',lo:40,hi:70,spice:'Medium–hot',city:'Krabi',col:'#7a5a2a'},
+ {id:'e18',name:'Fruit shakes & fresh fruit',th:'น้ำปั่น',what:'Mango, watermelon, passion fruit shakes; cut fruit in bags.',where:'Everywhere, especially beaches',lo:30,hi:80,spice:'None',veg:1,kid:1,city:'Both',col:'#c2414b'},
+ {id:'e19',name:'Indian & veg food',th:'อาหารอินเดีย',what:'Look for yellow "เจ" (jay) flags = vegan; plenty of Indian restaurants.',where:'Pahurat (Little India) and Sukhumvit in Bangkok; Ao Nang in Krabi',lo:100,hi:400,spice:'Varies',veg:1,kid:1,city:'Both',col:'#a8521c'},
+ {id:'e20',name:'Crab omelette (splurge)',th:'ไข่เจียวปู',what:'Michelin-starred street food at Jay Fai; expect a very long queue.',where:'Raan Jay Fai, Old Town Bangkok',lo:1000,hi:1500,spice:'Mild',city:'Bangkok',col:'#a6421f'}
+];
+const PLACES=[
+ {id:'p1',type:'Temples',name:'Grand Palace & Wat Phra Kaew',city:'Bangkok',fee:500,info:'Daily 8:30–15:30. Ticket includes the Emerald Buddha temple and textile museum.',tip:'Go first thing in the morning. Legs and shoulders must be covered. Ignore anyone outside saying "it\'s closed today".',kid:1},
+ {id:'p2',type:'Temples',name:'Wat Pho (Reclining Buddha)',city:'Bangkok',fee:300,info:'About 8:00–18:30. Children under 120 cm free.',tip:'10-minute walk south of the Grand Palace. Famous Thai massage school inside.',kid:1},
+ {id:'p3',type:'Temples',name:'Wat Arun (Temple of Dawn)',city:'Bangkok',fee:200,info:'About 8:30–18:00.',tip:'Short ferry ride across the river from Wat Pho. Best light late afternoon.'},
+ {id:'p4',type:'Markets',name:'Chatuchak Weekend Market',city:'Bangkok',img:'chatuchak',info:'Weekends only; over 15,000 stalls.',tip:'Crafts, ceramics, elephant pants, rattan bags, silk, coconut ice cream. Go early, it gets hot. Cash and bargain.'},
+ {id:'p5',type:'Malls',name:'ICONSIAM (SOOKSIAM floor)',city:'Bangkok',img:'iconsiam',info:'Riverside luxury mall; indoor floating-market food hall.',tip:'Jim Thompson, Panpuri, HARNN, Benjarong, packaged gifts. Fixed prices; ask about tourist VAT refund.',kid:1},
+ {id:'p6',type:'Malls',name:'MBK Center',city:'Bangkok',img:'mbk',info:'Budget mall at National Stadium BTS.',tip:'Souvenirs, inhalers, snacks, phone accessories (4th floor), luggage.',kid:1},
+ {id:'p7',type:'Malls',name:'Platinum Fashion Mall & Pratunam',city:'Bangkok',img:'platinum',info:'Wholesale-style fashion mall.',tip:'Cheap clothes, bags, shoes; prices drop when you buy several pieces.'},
+ {id:'p8',type:'Malls',name:'Big C Supercenter Ratchadamri',city:'Bangkok',img:'bigc',info:'Large supermarket opposite CentralWorld.',tip:'Stock up on snacks, tea, curry pastes, noodles, mini skincare at supermarket prices.',kid:1},
+ {id:'p9',type:'Kids & fun',name:'Safari World',city:'Bangkok',info:'Drive-through safari park and marine park, outer Bangkok.',tip:'Keep a full day for the kids; check current ticket prices and show times before you go.',kid:1},
+ {id:'p10',type:'Kids & fun',name:'Chocolate Ville',city:'Bangkok',info:'Themed outdoor village and restaurant, open evenings.',tip:'Good for an evening dinner and photos with the group.',kid:1},
+ {id:'p11',type:'Kids & fun',name:'King Power Mahanakhon SkyWalk',city:'Bangkok',info:'Glass-floor observation deck on the 78th floor.',tip:'Go near sunset; check ticket price at the counter or online.',kid:1},
+ {id:'p12',type:'Markets',name:'Krabi Town Walking Street',city:'Krabi',info:'Friday–Sunday, about 17:00–22:00, Maharat Soi 8.',tip:'Biggest and most local night market: street food, live stage, cheap souvenirs. Arrive by 7 pm.',kid:1},
+ {id:'p13',type:'Markets',name:'Ao Nang Landmark Night Market',city:'Krabi',info:'Every night, opposite Nopparat Thara Beach.',tip:'Seafood, roti, shakes, elephant pants and souvenirs. Handy if staying in Ao Nang.',kid:1},
+ {id:'p14',type:'Temples',name:'Tiger Cave Temple (Wat Tham Suea)',city:'Krabi',info:'Cave temple; hilltop shrine up about 1,260 steep steps.',tip:'Climb early morning with water; dress modestly. The lower cave area suits kids and elders.'},
+ {id:'p15',type:'Beaches & islands',name:'Railay Beach',city:'Krabi',info:'Reached only by longtail boat from Ao Nang.',tip:'Limestone cliffs, Phra Nang cave beach. Check last boat time back.',kid:1},
+ {id:'p16',type:'Beaches & islands',name:'4 Islands tour',city:'Krabi',info:'Day trip by longtail or speedboat from Ao Nang.',tip:'Phra Nang, Tup, Chicken and Poda islands; snorkelling. Book through your hotel; national park fee extra.',kid:1},
+ {id:'p17',type:'Nature',name:'Emerald Pool & Hot Springs',city:'Krabi',info:'Forest pool and warm springs, about 1 hour inland.',tip:'Often combined as one day tour. Go early before crowds; carry swimwear.',kid:1},
+ {id:'p18',type:'Beaches & islands',name:'Ao Nang Beach',city:'Krabi',info:'Main beach town with promenade, shops and boats.',tip:'Sunset walk, longtail boats to Railay and islands, plenty of Indian restaurants.',kid:1}
+];
+const PHRASES=[['Hello','สวัสดีครับ / ค่ะ','sa-wat-dee khrap (men) / kha (women)'],['Thank you','ขอบคุณครับ / ค่ะ','khop khun khrap / kha'],['How much?','เท่าไหร่','tao rai?'],['Can you reduce the price?','ลดได้ไหม','lot dai mai?'],['Too expensive','แพงไป','paeng pai'],['Not spicy','ไม่เผ็ด','mai phet'],['A little spicy','เผ็ดนิดหน่อย','phet nit noi'],['Vegetarian, no meat','ไม่ใส่เนื้อสัตว์','mai sai nuea sat'],['No fish sauce','ไม่ใส่น้ำปลา','mai sai nam pla'],['Less sugar','หวานน้อย','wan noi'],['Bill, please','เช็คบิล','chek bin'],['Where is the toilet?','ห้องน้ำอยู่ที่ไหน','hong nam yu tee nai?'],['Help!','ช่วยด้วย','chuay duay!'],['No problem','ไม่เป็นไร','mai pen rai']];
+const EMER=[['1155','Tourist Police','English-speaking, 24 hours. Call this first.'],['191','Police','General emergency'],['1669','Ambulance','Medical emergency'],['199','Fire',''],['+66 2 258 0300','Embassy of India, Bangkok','Consular queries, office hours'],['+66 61 881 9218','Embassy of India emergency','For Indian nationals in distress']];
+const TIPS=['Markets: carry cash, smile and bargain; start around 30–40% lower at tourist stalls. Malls and brand stores have fixed prices.','Temples: cover shoulders and knees; remove shoes inside halls.','Tuk-tuks: agree the fare before getting in. Use the Grab app for cars.','Ignore strangers who say the Grand Palace or a temple is "closed today" and offer a tour; it is a well-known scam.','Never buy gemstones without independent certification.','Buddha images and antiques need Thai export permission.','Keep liquids (oils, balms, sauces) in checked bags; Benjarong and ceramics in hand luggage, well wrapped.','Malls: ask about the VAT Refund for Tourists (passport + receipts). Airport shops are the costliest.','7-Eleven is everywhere for water, snacks, SIM top-ups and quick meals.'];
+
+const IMG=k=>k?`<div class="ph"><img src="img/${k}.jpg" alt="" loading="lazy"></div>`:'';
+const isSaved=id=>!!saved[id];
+const btn=id=>`<button class="save" data-s="${id}" aria-pressed="${isSaved(id)}">${isSaved(id)?'Saved ✓':'+ My list'}</button>`;
+const cityOk=c=>city==='All'||c==='Both'||c===city;
+const q=()=>document.getElementById('q').value.trim().toLowerCase();
+const match=o=>!q()||JSON.stringify(o).toLowerCase().includes(q());
+const subBar=(tab,opts)=>`<div class="sub">${['All',...opts].map(o=>`<button data-sub="${tab}" data-v="${esc(o)}" aria-pressed="${sub[tab]===o}">${esc(o)}</button>`).join('')}</div>`;
+
+const V={
+ buy(){const cats=[...new Set(BUY.map(b=>b.cat))];const L=BUY.filter(b=>cityOk(b.city)&&(sub.buy==='All'||b.cat===sub.buy)&&match(b));
+  return `<h2>What to buy</h2><p class="lead">Thai-made items and brands worth carrying home. Prices are tentative (Dec 2026).</p>${subBar('buy',cats)}<div class="grid">${L.map(b=>`<article class="card">${IMG(b.img)}<div class="b"><div class="tags"><span class="tag">${esc(b.cat)}</span>${b.hot?'<span class="tag h">Top pick</span>':''}</div><h3>${esc(b.name)}</h3><div class="k">${esc(b.br)}</div>${money(b.lo,b.hi)}<div class="k">${esc(b.u||'')}</div><div class="row"><em>Where to buy</em>${esc(b.where)}</div><div class="row">${esc(b.tip)}</div>${btn(b.id)}</div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ eat(){const opts=['Veg-friendly','Kid-friendly','Not spicy'];const L=EAT.filter(e=>cityOk(e.city)&&match(e)&&(sub.eat==='All'||(sub.eat==='Veg-friendly'&&e.veg)||(sub.eat==='Kid-friendly'&&e.kid)||(sub.eat==='Not spicy'&&/Mild|None/.test(e.spice))));
+  return `<h2>What to eat</h2><p class="lead">Show the Thai name to the vendor. Ask for "mai phet" if you want it not spicy.</p>${subBar('eat',opts)}<div class="grid">${L.map(e=>`<article class="card"><div class="ph" style="background:${e.col};aspect-ratio:16/7"><div class="th" lang="th">${e.th}</div></div><div class="b"><div class="tags"><span class="tag">${esc(e.city==='Both'?'Bangkok & Krabi':e.city)}</span><span class="tag ${/Hot|hot/.test(e.spice)?'h':''}">Spice: ${esc(e.spice)}</span>${e.veg?'<span class="tag v">Veg option</span>':''}${e.kid?'<span class="tag v">Kids</span>':''}</div><h3>${esc(e.name)}</h3><div class="row">${esc(e.what)}</div>${money(e.lo,e.hi)}<div class="k">${esc(e.u||'per plate')}</div><div class="row"><em>Where to eat</em>${esc(e.where)}</div>${btn(e.id)}</div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ places(){const types=[...new Set(PLACES.map(p=>p.type))];const L=PLACES.filter(p=>cityOk(p.city)&&(sub.places==='All'||p.type===sub.places)&&match(p));
+  return `<h2>Places &amp; shops</h2><p class="lead">Temples, markets, malls and day trips. Entry fees are for foreigners.</p>${subBar('places',types)}<div class="grid">${L.map(p=>`<article class="card">${IMG(p.img)}<div class="b"><div class="tags"><span class="tag">${esc(p.city)}</span><span class="tag">${esc(p.type)}</span>${p.kid?'<span class="tag v">Kids</span>':''}</div><h3>${esc(p.name)}</h3>${p.fee?money(p.fee,p.fee).replace('</div>','<span class="k">entry</span></div>'):''}<div class="row"><em>When</em>${esc(p.info)}</div><div class="row">${esc(p.tip)}</div>${btn(p.id)}</div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ tools(){return `<h2>Trip tools</h2>
+  <section class="tool"><h3>Baht ⇄ Rupee</h3><div class="conv"><div><label for="thb">Thai baht ฿</label><input id="thb" type="number" inputmode="decimal" value="100"></div><div><label for="inr">Indian rupees ₹</label><input id="inr" type="number" inputmode="decimal"></div></div>
+  <div class="quick">${[20,100,500,1000,2000,5000].map(v=>`<button data-amt="${v}">฿${n(v)}</button>`).join('')}</div>
+  <div class="rate"><label for="rate">Rate: ฿1 = ₹</label><input id="rate" type="number" step="0.01" inputmode="decimal" value="${rate}"><span>Update with your forex card rate. All prices in the app follow it.</span></div></section>
+  <section class="tool"><h3>Emergency numbers</h3><div class="em">${EMER.map(e=>`<a href="tel:${e[0].replace(/\s/g,'')}"><b>${e[0]}</b>${esc(e[1])}<div class="note">${esc(e[2])}</div></a>`).join('')}</div><p class="note">Numbers are shown in full in case your phone cannot dial from the app.</p></section>
+  <section class="tool"><h3>Useful Thai phrases</h3><div class="ph-list">${PHRASES.map(p=>`<div><span class="en">${esc(p[0])}</span><span class="thai" lang="th">${p[1]}</span><span class="say">${esc(p[2])}</span></div>`).join('')}</div></section>
+  <section class="tool"><h3>Shopping &amp; safety tips</h3><ul class="tips">${TIPS.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`},
+ list(){const all=[...BUY,...EAT,...PLACES].filter(o=>saved[o.id]);
+  const b=all.filter(o=>o.id[0]==='b'), left=b.filter(o=>!saved[o.id].done);
+  const lo=left.reduce((s,o)=>s+o.lo,0),hi=left.reduce((s,o)=>s+o.hi,0);
+  const grp=(t,arr)=>arr.length?`<h3 style="margin:14px 0 8px">${t}</h3>`+arr.map(o=>`<div class="li ${saved[o.id].done?'done':''}"><input type="checkbox" data-done="${o.id}" ${saved[o.id].done?'checked':''} aria-label="Done: ${esc(o.name)}"><div><div class="t">${esc(o.name)}</div><div class="k">${esc(o.where||o.info||'')}</div></div><button class="x" data-s="${o.id}" aria-label="Remove ${esc(o.name)}">×</button></div>`).join(''):'';
+  return `<h2>My list</h2><p class="lead">Tick things off as you buy, eat or visit them. Saved on this phone only.</p>
+  ${b.length?`<div class="sum"><div>Still to buy (${left.length} items, one each)<b>฿${n(lo)}–${n(hi)}</b></div><div style="text-align:end">≈ ₹${n(rnd(lo*rate))}–${n(rnd(hi*rate))}</div></div>`:''}
+  ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
+};
+
+const TABS=['buy','eat','places','tools','list'];
+function tab(){const h=location.hash.slice(1);return TABS.includes(h)?h:'buy'}
+function render(){const t=tab();document.getElementById('view').innerHTML=V[t]();
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const c=Object.keys(saved).length,el=document.getElementById('cnt');el.hidden=!c;el.textContent=c;
+ if(t==='tools')conv('thb');}
+function conv(from){const T=document.getElementById('thb'),I=document.getElementById('inr');if(!T)return;
+ if(from==='thb')I.value=T.value===''?'':Math.round(+T.value*rate*100)/100;else T.value=I.value===''?'':Math.round(+I.value/rate*100)/100;}
+
+document.getElementById('cities').innerHTML=['All','Bangkok','Krabi'].map(c=>`<button class="chip" data-city="${c}" aria-pressed="${c===city}">${c}</button>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.city){city=t.dataset.city;document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city));render();}
+ else if(t.dataset.sub){sub[t.dataset.sub]=t.dataset.v;render();}
+ else if(t.dataset.s){const id=t.dataset.s;if(saved[id])delete saved[id];else saved[id]={done:false,at:Date.now()};store.set('tg_saved',saved);render();}
+ else if(t.dataset.amt){document.getElementById('thb').value=t.dataset.amt;conv('thb');}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset.done;if(d&&saved[d]){saved[d].done=e.target.checked;store.set('tg_saved',saved);render();}});
+document.addEventListener('input',e=>{const id=e.target.id;
+ if(id==='q')render(),document.getElementById('q').focus();
+ else if(id==='thb'||id==='inr')conv(id);
+ else if(id==='rate'){const v=+e.target.value;if(v>0){rate=v;store.set('tg_rate',rate);conv('thb');}}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#view',[...BUY.map(b=>({Section:'Buy',Item:b.name,Brands:b.br,'Where':b.where,Price:`฿${b.lo}–${b.hi}`})),...EAT.map(x=>({Section:'Eat',Item:x.name,Thai:x.th,'Where':x.where,Price:`฿${x.lo}–${x.hi}`})),...PLACES.map(p=>({Section:'Places',Item:p.name,City:p.city,When:p.info,Tip:p.tip}))]));
+render();
+}
+</script>
+</body>
+</html>
