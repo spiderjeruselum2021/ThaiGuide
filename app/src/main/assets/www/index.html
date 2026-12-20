@@ -90,8 +90,8 @@ h2{font-size:26px;line-height:1.1;margin:6px 0 4px}
 
 <style>
 #credit{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--red);color:#ffe2a8;text-align:center;font:500 12.5px/26px Prompt,sans-serif}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--mute);text-decoration:none;font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--mute);text-decoration:none;font-size:11.5px;line-height:1.1;text-align:center}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a[aria-current=page]{color:var(--red2);font-weight:600}
 nav a[aria-current=page]::before{content:"";position:absolute;top:0;left:20%;right:20%;height:3px;background:var(--red2);border-radius:0 0 3px 3px}
@@ -102,6 +102,7 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
  <a href="#buy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Buy</a>
  <a href="#eat"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>Eat</a>
  <a href="#places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places</a>
+ <a href="#family"><svg viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M4 21v-6a4 4 0 018 0v6M13.5 21v-4.5a3 3 0 016 0V21"/></svg>Kids &amp;<br>Travel</a>
  <a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9.5c0-1.5 1.3-2 3-2s3 .7 3 2-1.5 2-3 2.3-3 .9-3 2.2 1.3 2 3 2 3-.6 3-2M12 5.5v13"/></svg>Tools</a>
  <a href="#list"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>My list<span class="n" id="cnt" hidden></span></a>
  <a href="#trip"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Trip</a>
@@ -133,6 +134,13 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .trow:last-child{border:0}
 .trow small{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.sec{font-size:21px;margin:22px 0 10px;scroll-margin-top:12px}
+.jump{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font:14.5px Prompt,sans-serif}
+.klist{display:grid;gap:8px}
+.krow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.krow img{width:72px;height:52px;object-fit:cover;border-radius:8px}
+.pp{color:var(--ok);font-weight:600;font-size:14.5px}
+.trow.tv{grid-template-columns:1fr}
 .credit2{font-size:12.5px;color:var(--mute);margin-top:6px}
 .lock{max-width:420px;margin:24px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px}
 .lock svg{width:44px;height:44px;fill:none;stroke:var(--red2);stroke-width:1.8}

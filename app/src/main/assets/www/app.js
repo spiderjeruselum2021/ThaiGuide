@@ -49,6 +49,14 @@ const V={
   return `<h2>What to eat</h2><p class="lead">Tap the Thai name to show it full-screen to the vendor. Say "mai phet" for not spicy.</p>${subBar('eat',opts)}${q()?`<p class="found">${L.length} found</p>`:''}<div class="grid">${L.map(e=>`<article class="card"><div class="ph" style="background:${e.col};aspect-ratio:16/7"><button class="th" lang="th" data-big="${esc(e.th)}" data-en="${esc(e.name)}" aria-label="${esc(e.name)} in Thai, show large">${e.th}</button></div><div class="b"><div class="tags"><span class="tag">${esc(e.city==='Both'?'Bangkok & Krabi':e.city)}</span><span class="tag ${/hot/i.test(e.spice)?'h':''}">Spice: ${esc(e.spice)}</span>${e.veg?'<span class="tag v">Veg option</span>':''}${e.kid?'<span class="tag v">Kids</span>':''}</div><h3>${esc(e.name)}</h3><div class="row">${esc(e.what)}</div>${money(e.lo,e.hi,e.u||'per plate')}<div class="row"><em>Where to eat</em>${esc(e.where)}</div><div class="acts">${btn(e.id,e.name)}${e.mq?mapA(e.mq):''}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
  places(){const types=[...new Set(PLACES.map(p=>p.type))];const L=PLACES.filter(p=>cityOk(p.city)&&(sub.places==='All'||p.type===sub.places)&&match(p));
   return `<h2>Places &amp; shops</h2><p class="lead">In the order of your trip. Fees are for foreigners. "ภาษาไทย" shows the name in Thai for drivers.</p>${subBar('places',types)}${q()?`<p class="found">${L.length} found</p>`:''}<div class="grid">${L.map(p=>`<article class="card">${pic(p)}<div class="b"><div class="tags"><span class="tag">${esc(p.city)}</span><span class="tag">${esc(p.type)}</span>${p.kid?'<span class="tag v">Kids</span>':''}${dayTag(p.day)}</div><h3>${esc(p.name)}</h3>${p.fee?money(p.fee,p.fee,'entry'):''}<div class="row"><em>When</em>${esc(p.info)}</div><div class="row">${esc(p.tip)}</div><div class="acts">${btn(p.id,p.name)}${mapA(p.mq,'Google Maps')}${thBtn(p.th,p.name)}${p.st?`<button class="go" data-store="${p.st}" data-goto="buy">What to buy here</button>`:''}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>`},
+ family(){const KF=KIDFOOD.filter(match),kidPlaces=PLACES.filter(p=>p.kid&&p.day).sort((a,b)=>a.day-b.day);
+  return `<h2>Kids &amp; travel</h2><p class="lead">Food the kids will eat, things they'll enjoy, and how to get around with a group of 8.</p>
+  <div class="sub" role="group" aria-label="Jump to"><a class="jump" href="#family" data-jump="kf">Kids' food</a><a class="jump" href="#family" data-jump="ka">Kids' fun</a><a class="jump" href="#family" data-jump="tr">Getting around</a></div>
+  <h3 class="sec" id="kf">Kids' food (not spicy)</h3><div class="grid">${KF.map(k=>`<article class="card">${k.th?`<div class="ph" style="background:#a5761a;aspect-ratio:16/6"><button class="th" lang="th" style="font-size:34px" data-big="${esc(k.th)}" data-en="${esc(k.name)} – not spicy, please" aria-label="${esc(k.name)} in Thai, show large">${k.th}</button></div>`:''}<div class="b"><div class="tags"><span class="tag v">Not spicy</span>${k.veg?'<span class="tag v">Veg option</span>':''}</div><h3>${esc(k.name)}</h3><div class="row">${esc(k.what)}</div>${money(k.lo,k.hi,'per plate')}<div class="row"><em>Where</em>${esc(k.where)}</div></div></article>`).join('')||'<p class="empty">Nothing matches.</p>'}</div>
+  <section class="info"><h3>Eating with kids: tips</h3><ul class="tips">${KIDTIPS.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="go" data-big="ไม่เผ็ด สำหรับเด็ก" data-en="Not spicy – for children">Show "not spicy, for kids" in Thai</button></section>
+  <h3 class="sec" id="ka">Kids' fun on your trip</h3><div class="klist">${kidPlaces.map(p=>`<div class="krow">${p.img?`<img src="img/${p.img}.jpg" alt="">`:''}<div><b>${esc(p.name)}</b><div class="k">Day ${p.day} · ${esc(p.city)}</div></div>${mapA(p.mq,'Map')}</div>`).join('')}</div>
+  <h3 class="sec" id="tr">Getting around</h3>${TRAVEL.map(g=>`<section class="info"><h3>${esc(g.grp)}</h3>${g.items.filter(match).map(i=>`<div class="trow"><b>${esc(i.t)}</b><span class="pp">${esc(i.p)}</span><small>${esc(i.d)}${i.how?` <i>· ${esc(i.how)}</i>`:''}</small></div>`).join('')}</section>`).join('')}
+  <p class="note">Transport prices are rough guides (Dec 2026); agree fares before you ride.</p>`},
  tools(){return `<h2>Trip tools</h2>
   <section class="tool"><h3>Baht ⇄ Rupee</h3><div class="conv"><div><label for="thb">Thai baht ฿</label><input id="thb" type="number" inputmode="decimal" value="100"></div><div><label for="inr">Indian rupees ₹</label><input id="inr" type="number" inputmode="decimal"></div></div>
   <div class="quick">${[20,100,500,1000,2000,5000].map(v=>`<button data-amt="${v}">฿${n(v)}</button>`).join('')}</div>
@@ -68,14 +76,14 @@ const V={
   ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
 };
 
-const TABS=['buy','eat','places','tools','list','trip'];
+const TABS=['buy','eat','places','family','tools','list','trip'];
 const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'buy'};
 function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
 function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
  $('countdown').textContent=i>=0?`Day ${i+1} of 7${unlocked?' · '+DAYS[i].t.split('· ')[1]:''}`:dd>0?`Bangkok & Krabi · 4–10 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
 function render(){const t=tab();$('view').innerHTML=V[t]();
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('cities').style.display=['trip','tools','list'].includes(t)?'none':'';
+ $('cities').style.display=['trip','tools','list','family'].includes(t)?'none':'';
  const c=Object.keys(saved).length,el=$('cnt');el.hidden=!c;el.textContent=c;
  if(t==='tools')conv('thb');}
 function conv(from){const T=$('thb'),I=$('inr');if(!T)return;
@@ -85,7 +93,7 @@ function big(th,en){lastFocus=document.activeElement;$('bigT').textContent=th;$(
 function closeBig(){$('big').classList.remove('on');lastFocus?.focus?.();}
 
 $('cities').innerHTML=['All','Bangkok','Krabi'].map(c=>`<button class="chip" data-city="${c}" aria-pressed="${c===city}">${c}</button>`).join('');
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='bigX')return closeBig();
  if(d.big)return big(d.big,d.en||'');
  if(d.relock){unlocked=false;header();render();scrollTo(0,0);return;}
