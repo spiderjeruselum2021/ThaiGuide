@@ -246,3 +246,32 @@ const TRAVEL=[
   {t:'Thai AirAsia baggage',p:'Check your booking',d:'Budget fares may not include checked bags; add them online before the trip, it costs more at the airport. Shopping goes in checked bags.',how:'AirAsia app'},
   {t:'Don Mueang on Day 7',p:'Leave Bang Saen by 4 pm',d:'Sunday evening traffic into Bangkok is heavy; allow 2½–3 hours and arrive 3 hours before FD 124.',how:''}]}
 ];
+
+// Brand guide: what to buy from each brand (prices tentative, Dec 2026)
+const BRANDS=[
+ {cat:'Food & snacks',b:'ChaTraMue',th:'ชาตรามือ',buy:'Thai tea mix (red-and-gold pack), green tea mix, ready-made Thai iced tea',lo:100,hi:180,where:'Big C, Tops, Gourmet Market, its own tea kiosks',top:1},
+ {cat:'Food & snacks',b:'Tao Kae Noi',th:'เถ้าแก่น้อย',buy:'Crispy seaweed sheets: Original, Hot & Spicy, Tom Yum',lo:30,hi:70,where:'7-Eleven, Big C, airport shops',top:1},
+ {cat:'Food & snacks',b:'Koh-Kae',th:'โก๋แก่',buy:'Coated peanuts: coconut cream, wasabi, tom yum flavours',lo:20,hi:50,where:'7-Eleven, Big C'},
+ {cat:'Food & snacks',b:'Bento',th:'เบนโตะ',buy:'Sweet & spicy squid snack strips',lo:20,hi:40,where:'7-Eleven, Big C'},
+ {cat:'Food & snacks',b:'Mae Ploy',th:'แม่พลอย',buy:'Green, red, Panang and Massaman curry paste tubs; sweet chilli sauce',lo:40,hi:90,where:'Big C, Tops',top:1},
+ {cat:'Food & snacks',b:'Lobo',th:'โลโบ',buy:'Seasoning packs: Tom Yum, Pad Thai, green curry (easy to pack)',lo:20,hi:40,where:'Big C, Tops, 7-Eleven'},
+ {cat:'Food & snacks',b:'Blue Elephant',th:'บลูเอเลแฟนท์',buy:'Premium Thai cooking kits and pastes; nice gift boxes',lo:120,hi:250,where:'Gourmet Market, ICONSIAM, airport'},
+ {cat:'Food & snacks',b:'Mama',th:'มาม่า',buy:'Instant noodles: Tom Yum Kung (shrimp), pork, and jok (rice porridge cups)',lo:6,hi:25,where:'7-Eleven, Big C (cheaper in multipacks)'},
+ {cat:'Food & snacks',b:'Doi Kham',th:'ดอยคำ',buy:'Dried mango and fruit, fruit juices, honey (Royal Project brand)',lo:40,hi:200,where:'Doi Kham shops, Big C, Tops, airport'},
+ {cat:'Food & snacks',b:'Kunna',th:'คุณนา',buy:'Freeze-dried durian, soft-dried mango, jackfruit chips',lo:100,hi:450,where:'King Power, Gourmet Market, Big C',top:1},
+ {cat:'Food & snacks',b:'Maepranom',th:'แม่ประนอม',buy:'Thai chilli paste in oil (nam prik pao), sweet chilli sauce',lo:30,hi:80,where:'Big C, Tops'},
+ {cat:'Beauty & spa',b:'Srichand',th:'ศรีจันทร์',buy:'Translucent oil-control setting powder (the classic green-tin brand)',lo:100,hi:350,where:'Watsons, Boots, Eveandboy, 7-Eleven (mini sizes)',top:1},
+ {cat:'Beauty & spa',b:'Mistine',th:'มิสทิน',buy:'Aqua Base UV sunscreen, eyeliner, mascara; very cheap',lo:80,hi:300,where:'Watsons, Boots, Big C, 7-Eleven',top:1},
+ {cat:'Beauty & spa',b:'Cathy Doll / Baby Bright',th:'เคที่ดอลล์',buy:'Lip tints, cushion foundation, sheet masks (Thai Karmart brands)',lo:60,hi:400,where:'Watsons, Eveandboy, 7-Eleven sachets'},
+ {cat:'Beauty & spa',b:'4U2',th:'โฟร์ยูทู',buy:'Lip tints and matte lipsticks',lo:150,hi:300,where:'Watsons, Eveandboy, malls'},
+ {cat:'Beauty & spa',b:'Smooth E',th:'สมูทอี',buy:'Gentle face cleanser and scar/skin creams',lo:150,hi:600,where:'Pharmacies, Boots, Watsons'},
+ {cat:'Beauty & spa',b:'Snail White',th:'สเนลไวท์',buy:'Brightening face creams and gels',lo:400,hi:1000,where:'Watsons, Boots, King Power'},
+ {cat:'Beauty & spa',b:'Madame Heng',th:'มาดามเฮง',buy:'Original herbal soap and Merry Bell soap bars; cheap gift packs',lo:25,hi:150,where:'Big C, Watsons, markets',top:1},
+ {cat:'Beauty & spa',b:'K.Brothers',th:'เค.บราเธอร์ส',buy:'Rice milk soap bars',lo:30,hi:100,where:'Big C, Watsons'},
+ {cat:'Beauty & spa',b:'Oriental Princess',th:'โอเรียนทอล พริ้นเซส',buy:'Bath and body gift sets, hand creams',lo:200,hi:900,where:'Own shops in malls (Siam Paragon, CentralWorld, MBK)'},
+ {cat:'Beauty & spa',b:'Beauty Buffet',th:'บิวตี้ บุฟเฟ่ต์',buy:'Milk body lotions and face masks, low prices',lo:100,hi:400,where:'Own shops in malls'},
+ {cat:'Beauty & spa',b:'Poy-Sian / Hong Thai / Peppermint Field',th:'โป๊ยเซียน หงส์ไทย',buy:'Herbal nasal inhalers (Ya Dom) and balms; buy a dozen for gifts',lo:15,hi:60,where:'7-Eleven, pharmacies, Boots, Watsons',top:1},
+ {cat:'Beauty & spa',b:'Tiger Balm / Siang Pure / Counterpain',th:'ยาหม่องตราเสือ',buy:'White & red balm, menthol oil, muscle rub cream',lo:40,hi:200,where:'Pharmacies, 7-Eleven, Boots'},
+ {cat:'Beauty & spa',b:'Panpuri',th:'ปัณณ์พุริ',buy:'Siamese Water body oil, hand cream and candles (luxury gift)',lo:800,hi:3500,where:'Own stores: ICONSIAM, Siam Paragon, CentralWorld',top:1},
+ {cat:'Beauty & spa',b:'HARNN / Thann / Erb',th:'หาญ ธัญ เอิบ',buy:'Natural soaps, essential oils, spa gift sets',lo:500,hi:3000,where:'ICONSIAM, Siam Paragon, Emporium'}
+];
