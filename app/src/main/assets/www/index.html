@@ -141,6 +141,23 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
 .st h3{margin:0;font-size:17px;line-height:1.25}
 .warn{background:light-dark(#fde3e3,#3d1c1e);color:var(--red2);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14.5px}
 .info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.trav summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:44px}
+.trav summary::-webkit-details-marker{display:none}
+.trav summary::after{content:"▾";color:var(--mute);font-size:18px}.trav:not([open]) summary::after{content:"▸"}
+.th3{font:700 19px Prompt,sans-serif}.tsum{margin-left:auto;font:600 14.5px Prompt,sans-serif;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--soft2)}
+.tsum.ok,.tcount .ok{background:light-dark(#e2f3e5,#1d3322);color:var(--ok)}
+.tnote{font-size:14.5px;color:var(--mute);margin:8px 0}.tnote a{color:var(--red2)}
+.tcount{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.tcount span{font-size:13.5px;padding:3px 9px;border-radius:10px;background:var(--soft);color:var(--soft2)}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tlist li{border:1px solid var(--line);border-radius:12px;padding:10px}
+.trh{display:flex;gap:8px;align-items:center}.tname{flex:1;min-width:0;height:44px;font-size:16.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.tdel{height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:13.5px;cursor:pointer}.tdel[data-armed]{border-color:var(--red2);color:var(--red2);font-weight:600}
+.tchk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tchk label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:20px;font-size:14.5px;cursor:pointer}
+.tchk label.hn{border:1.5px solid var(--red2);font-weight:600}
+.tchk input{width:20px;height:20px;accent-color:var(--red2);margin:0}
+.tchk label:has(input:checked){background:var(--soft)}
+.tbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tbtn .save[data-armed]{background:var(--red2);color:#fff}
 .info h3{margin:0 0 8px;font-size:19px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .trow:last-child{border:0}

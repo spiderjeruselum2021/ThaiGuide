@@ -27,6 +27,18 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const mins=t=>{const m=t.match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+ +m[2]};
 const dayTag=d=>d?`<button class="tag" data-day="${d}" style="border:0;cursor:pointer;font-family:inherit" aria-label="Open Day ${d} of your plan">Your plan: Day ${d}</button>`:'';
 
+
+const TCHK=[['here','Here now'],['pp','Passport'],['tdac','TDAC form'],['bp','Boarding pass'],['cash','Cash/card']];
+let trav=store.get('tg_trav',null)||Array.from({length:8},()=>({n:'',c:{}}));
+const saveTrav=()=>store.set('tg_trav',trav);
+function travHTML(){const tot=trav.length,cnt=k=>trav.filter(t=>t.c[k]).length,h=cnt('here');
+ return `<details class="info trav" id="trav" ${store.get('tg_travopen',true)?'open':''}><summary><span class="th3">Travellers</span><span class="tsum ${h===tot&&tot?'ok':''}" aria-live="polite">${h===tot&&tot?'✓ All '+tot+' here':h+' of '+tot+' here'}</span></summary>
+ <p class="tnote">Type each name once. Tick <b>Here now</b> at every pick-up point, then clear it for the next one. The document ticks stay until you clear them.</p>
+ <div class="tcount">${TCHK.map(([k,l])=>`<span class="${cnt(k)===tot&&tot?'ok':''}">${l} <b>${cnt(k)}/${tot}</b></span>`).join('')}</div>
+ <ul class="tlist">${trav.map((t,i)=>`<li><div class="trh"><input class="tname" data-tn="${i}" value="${esc(t.n)}" placeholder="Traveller ${i+1}" aria-label="Name of traveller ${i+1}" autocomplete="off"><button class="tdel" data-tdel="${i}" aria-label="Remove ${esc(t.n||'traveller '+(i+1))}">Remove</button></div><div class="tchk">${TCHK.map(([k,l])=>`<label class="${k==='here'?'hn':''}"><input type="checkbox" data-tc="${i}:${k}" ${t.c[k]?'checked':''}><span>${l}</span></label>`).join('')}</div></li>`).join('')}</ul>
+ <div class="tbtn"><button class="save" data-tadd="1">+ Add traveller</button><button class="save" data-treset="here">Clear "Here now"</button><button class="save" data-treset="all">Clear all ticks</button></div>
+ <p class="tnote"><b>Before you fly:</b> each traveller, kids included, fills the free Thailand Digital Arrival Card (TDAC) at <a href="https://tdac.immigration.go.th/arrival-card/" target="_blank" rel="noopener">tdac.immigration.go.th</a> within 72 hours before landing, so from about 1 Jan. Indians get 30 days visa-free; carry the return ticket and hotel booking, and enough cash or card funds, as immigration can ask (the Indian advisory says about ฿20,000 a person).</p></details>`}
+function updTrav(focusSel){saveTrav();const el=$('trav');if(!el)return;el.outerHTML=travHTML();if(focusSel)document.querySelector(focusSel)?.focus();}
 const V={
  trip(){if(!unlocked)return `<section class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h2>Trip plan is locked</h2><p class="lead">Enter the password to see the day-by-day plan and flights.</p><form id="lockf"><label for="pw">Password</label><input id="pw" type="password" autocomplete="off" autocapitalize="none" required><button class="go" type="submit">Unlock</button><p id="pwerr" class="pwerr" role="alert"></p></form></section>`;
   const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?0:i;}
@@ -35,6 +47,7 @@ const V={
   const L=D.stops.filter(s=>!q()||JSON.stringify(s).toLowerCase().includes(q()));
   return `<div class="days" role="group" aria-label="Choose a day">${DAYS.map((x,i)=>`<button data-day="${i+1}" aria-pressed="${i===day}" class="${x.d===td?'today':''}" aria-label="Day ${i+1}, ${x.lab} January${x.d===td?', today':''}"><b>Day ${i+1}</b>${x.lab}</button>`).join('')}</div>
   <div class="dayhead"><h2>${esc(D.t)}</h2><p>${esc(D.s)} · ${esc(D.city)}${isToday?' · Today':''}</p></div>
+  ${travHTML()}
   <ol class="tl">${L.map(s=>{const o=s[3]||{},i=D.stops.indexOf(s);return `<li class="st ${i===nextIdx?'next':''} ${nextIdx>=0&&i<nextIdx?'past':''}"><div class="t">${esc(s[0])}</div><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(s[1])}" loading="lazy">`:''}<div class="cb"><h3>${esc(s[1])}</h3>${o.kid?'<div class="tags"><span class="tag v">Kids</span></div>':''}${s[2]?(o.warn?`<div class="warn">${esc(s[2])}</div>`:`<div class="row">${esc(s[2])}</div>`):''}${o.mq||o.th?`<div class="acts">${o.mq?mapA(o.mq,'Google Maps'):''}${thBtn(o.th,s[1])}</div>`:''}</div></div></li>`}).join('')||'<p class="empty">Nothing matches your search on this day.</p>'}</ol>
   <section class="info"><h3>Flights (all non-stop)</h3>${FLIGHTS.map(f=>`<div class="trow"><b>${esc(f[1])}</b><span>${esc(f[0])}</span><small>${esc(f[2])} · ${esc(f[3])}</small></div>`).join('')}</section>
   <section class="info"><h3>Travel-time check</h3>${TT.map(t=>`<div class="trow"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small${/Tightest/.test(t[2])?' style="color:var(--red2);font-weight:600"':''}>${esc(t[2])}</small></div>`).join('')}</section>
@@ -100,6 +113,9 @@ $('cities').innerHTML=['All','Bangkok','Krabi'].map(c=>`<button class="chip" dat
 document.addEventListener('click',e=>{const sf=e.target.closest('[data-safari]');if(sf){sub.places='Safaris & wildlife';}const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='bigX')return closeBig();
  if(d.big)return big(d.big,d.en||'');
+ if(d.tadd){trav.push({n:'',c:{}});updTrav(`[data-tn="${trav.length-1}"]`);return;}
+ if(d.tdel){const i=+d.tdel;if(t.dataset.armed){trav.splice(i,1);updTrav();}else{t.dataset.armed=1;t.textContent='Tap again';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='Remove';}},3000);}return;}
+ if(d.treset){if(d.treset==='all'&&!t.dataset.armed){t.dataset.armed=1;t.textContent='Tap again to clear';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='Clear all ticks';}},3000);return;}trav.forEach(x=>{if(d.treset==='all')x.c={};else delete x.c.here;});updTrav();return;}
  if(d.relock){unlocked=false;header();render();scrollTo(0,0);return;}
  if(d.city){city=d.city;document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===city));render();}
  else if(d.day){day=+d.day-1;if(tab()!=='trip')location.hash='trip';else render();scrollTo(0,0);}
@@ -113,9 +129,10 @@ document.addEventListener('click',e=>{const sf=e.target.closest('[data-safari]')
  else if(d.hc){hc=d.hc==='true';store.set('tg_hc',hc);applyDisplay();render();}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='lockf')return;e.preventDefault();const p=$('pw');if(hsh(p.value.trim().toLowerCase())===LOCK){unlocked=true;header();render();}else{p.value='';$('pwerr').textContent='Wrong password. Try again.';p.focus();}});
+document.addEventListener('toggle',e=>{if(e.target.id==='trav')store.set('tg_travopen',e.target.open);},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('big').classList.contains('on'))closeBig();});
-document.addEventListener('change',e=>{const d=e.target.dataset.done;if(d&&saved[d]){saved[d].done=e.target.checked;store.set('tg_saved',saved);render();}});
-document.addEventListener('input',e=>{const id=e.target.id;
+document.addEventListener('change',e=>{const tc=e.target.dataset.tc;if(tc){const[i,k]=tc.split(':');trav[+i].c[k]=e.target.checked;updTrav(`[data-tc="${tc}"]`);return;}const d=e.target.dataset.done;if(d&&saved[d]){saved[d].done=e.target.checked;store.set('tg_saved',saved);render();}});
+document.addEventListener('input',e=>{const id=e.target.id;if(e.target.dataset.tn!=null){trav[+e.target.dataset.tn].n=e.target.value;saveTrav();return;}
  if(id==='q')render();
  else if(id==='thb'||id==='inr')conv(id);
  else if(id==='rate'){const v=+e.target.value;if(v>0){rate=v;store.set('tg_rate',rate);conv('thb');}}});
