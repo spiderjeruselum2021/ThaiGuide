@@ -280,3 +280,63 @@ const MICH=[
  {id:'m8',grp:'Indian fine dining',city:'Bangkok',lev:'s1',name:'Haoma',th:'ฮาโอมา สุขุมวิท 31',cui:'Neo-Indian, farm-to-table',price:'฿฿฿฿ · top-end',area:'231/3 Sukhumvit Soi 31',hours:'Dinner daily from 17:30; lunch Sat–Sun 12:00–14:00',fit:'Swap for Day 1 dinner if you want it',day:0,order:'Grows much of its own produce on site; Chef Deepanker Khosla’s Indian-rooted tasting menus.',tips:['Book ahead'],mq:'Haoma Sukhumvit 31 Bangkok'},
  {id:'m9',grp:'Krabi',city:'Krabi',lev:'',name:'No MICHELIN restaurants in Krabi',th:'',cui:'',price:'',area:'The MICHELIN Guide Thailand does not cover Krabi province for restaurants yet',hours:'',fit:'',day:0,order:'In Ao Nang, use the Eat tab for seafood and local food instead. The guide does rate hotels: Banyan Tree Krabi has Two MICHELIN Keys.',tips:[],mq:''}
 ];
+
+// Tripadvisor "Top Attractions" rankings, read 21 Dec 2026. r = rating out of 5, n = reviews (where shown), plan = day in your plan, note = tip
+const TOPR={
+ Bangkok:{url:'https://www.tripadvisor.in/Attractions-g293916-Activities-Bangkok.html',list:[
+  {k:1,name:'Wat Pho (Reclining Buddha)',r:4.6,n:'51,497',cat:'Temple',plan:1,note:'Rated in the top 1% of listings ("Best of the Best").'},
+  {k:2,name:'Chatuchak Weekend Market',r:4.3,n:'18,386',cat:'Market',plan:0,note:'Weekends only – none of your Bangkok days is a Saturday or Sunday.'},
+  {k:3,name:'The Grand Palace',r:4.2,n:'36,117',cat:'Historic site',plan:1,note:'Last entry 3:30 pm. Covered shoulders and long trousers or skirts.'},
+  {k:4,name:'Siam Paragon',r:4.3,n:'10,570',cat:'Mall',plan:5,note:'SEA LIFE aquarium is in the basement.'},
+  {k:5,name:'Jim Thompson House',r:4.3,n:'14,628',cat:'Museum',plan:0,note:'Short walk from Siam – fits Day 5 if you skip some shopping.'},
+  {k:6,name:'Wat Arun (Temple of Dawn)',r:4.4,cat:'Temple',plan:1,note:'Cross-river ferry from Tha Tien pier, behind Wat Pho.'},
+  {k:7,name:'Rajadamnern Muay Thai Stadium',r:4.9,cat:'Sport',plan:0,note:'Evening fights; ask about age limits before taking young kids.'},
+  {k:8,name:'MBK Center',r:4.0,cat:'Mall',plan:5,note:'Cheapest mall for souvenirs and phone accessories.'},
+  {k:10,name:'Temple of the Emerald Buddha',r:4.4,cat:'Temple',plan:1,note:'Inside the Grand Palace – same ticket.'},
+  {k:12,name:'ICONSIAM',r:4.4,cat:'Mall',plan:1,note:'Indoor floating market (SookSiam) on the ground floor.'},
+  {k:13,name:'CentralWorld',r:4.2,cat:'Mall',plan:5,note:''},
+  {k:16,name:'Wat Traimit (Golden Buddha)',r:4.4,cat:'Temple',plan:0,note:'Chinatown edge – 5.5 tonnes of solid gold.'},
+  {k:18,name:'King Power Mahanakhon SkyWalk',r:4.5,cat:'Viewpoint',plan:0,note:'Glass floor 314 m up – kids love it.'},
+  {k:19,name:'Playmondo CentralWorld',r:4.9,cat:'Kids play',plan:5,note:'Indoor playground inside CentralWorld – easy Day 5 stop.'},
+  {k:22,name:'Safari World',r:0,cat:'Zoo & safari',plan:2,note:''},
+  {k:25,name:'SEA LIFE Bangkok Ocean World',r:0,cat:'Aquarium',plan:5,note:''}]},
+ 'Ao Nang':{url:'https://www.tripadvisor.in/Attractions-g1507054-Activities-Ao_Nang_Krabi_Province.html',list:[
+  {k:1,name:'Phra Nang Cave Beach (Railay)',r:4.3,cat:'Beach',plan:3,note:'Longtail boat from Ao Nang beach, about 15 min.'},
+  {k:2,name:'Koh Phi Phi Viewpoint',r:4.6,cat:'Viewpoint',plan:0,note:'Phi Phi is a full-day trip – dropped from your plan.'},
+  {k:4,name:'Bamboo Island',r:4.4,cat:'Island',plan:0,note:'Part of Phi Phi speedboat tours.'},
+  {k:5,name:'Ao Nang Beach',r:3.6,cat:'Beach',plan:3,note:'Busy town beach – best for sunset.'},
+  {k:6,name:'Ao Nang Landmark Night Market',r:4.0,cat:'Night market',plan:4,note:''},
+  {k:8,name:'Poda Island',r:4.3,cat:'Island',plan:4,note:'On the Four Islands tour.'},
+  {k:9,name:'Tup Island',r:4.2,cat:'Island',plan:4,note:'Sandbar walk at low tide – on the Four Islands tour.'},
+  {k:11,name:'Laem Tong Bay',r:4.6,cat:'Beach',plan:0,note:''},
+  {k:14,name:'Chicken Island',r:3.9,cat:'Island',plan:4,note:'Seen from the boat on the Four Islands tour.'},
+  {k:17,name:'Nui Beach',r:4.4,cat:'Beach',plan:0,note:''}]},
+ 'Krabi Town':{url:'https://www.tripadvisor.in/Attractions-g297927-Activities-Krabi_Town_Krabi_Province.html',list:[
+  {k:1,name:'Tiger Cave Temple (Wat Tham Suea)',r:4.5,cat:'Temple',plan:5,note:'1,260 steps to the top – go at 7 am before the heat.'},
+  {k:2,name:'Railay Beach',r:4.2,cat:'Beach',plan:3,note:''},
+  {k:3,name:'Hong Island',r:4.4,cat:'Island',plan:0,note:'Alternative to the Four Islands tour – lagoon by kayak.'},
+  {k:4,name:'Krabi Elephant Sanctuary',r:4.8,cat:'Wildlife',plan:3,note:'Choose a no-riding sanctuary.'},
+  {k:6,name:'Railay View Point',r:4.5,cat:'Viewpoint',plan:0,note:'Steep, muddy climb with ropes – not for young kids.'},
+  {k:9,name:'Dragon Crest',r:4.6,cat:'Hike',plan:0,note:'Half-day hike; start early.'},
+  {k:12,name:'Tab Kak Hang Nak Hill Nature Trail',r:4.8,cat:'Hike',plan:0,note:''}]}
+};
+// Stays. Airbnb prices are totals incl. all fees, seen on airbnb.co.in on 21 Dec 2026 for 14 guests; they change fast.
+const STAYDATES={bkk:['2027-01-03','2027-01-06',3],kbv:['2027-01-06','2027-01-08',2]};
+const STAY=[
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'1099045767490372437',d:'bkk',name:'Spacious group hub + rooftop, near Skytrain & pier',area:'Bang Rak (riverside, BTS Saphan Taksin)',size:'5 bedrooms · 13 beds · 7 bathrooms',r:4.94,n:113,badge:'Guest favourite',inr:67111,why:'Most beds of any central listing. River boats to the Grand Palace and ICONSIAM are close by.'},
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'980845955592722825',d:'bkk',name:'Private spacious home-like setting, heart of city',area:'Watthana (Sukhumvit)',size:'5 bedrooms · 9 beds · 5 bathrooms',r:4.84,n:128,badge:'Superhost',inr:59717,why:'Most reviewed of the central homes. Check the bed layout for 14.'},
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'1515033068881761935',d:'bkk',name:'City Centre Space',area:'Sathon',size:'4 bedrooms · 11 beds · 4 bathrooms',r:5.0,n:17,badge:'',inr:63744,why:'Top score, but only 17 reviews so far.'},
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'1653668478129831011',d:'bkk',name:'HAUS109 – Asok & BTS Nana, pool table',area:'Watthana (Sukhumvit, near Terminal 21)',size:'4 bedrooms · 8 beds · 3.5 bathrooms',r:4.97,n:33,badge:'',inr:78162,why:'Near BTS and MRT; good for evenings out.'},
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'1230316400411397502',d:'bkk',name:'Big House – 400 m to BTS Saphan Taksin',area:'Sathon (near ICONSIAM & Asiatique)',size:'6 bedrooms · 9 beds · 6.5 bathrooms',r:4.89,n:80,badge:'Guest favourite',inr:112216,why:'Most bedrooms and bathrooms – easiest for 14 people getting ready at once.'},
+ {grp:'Airbnb – Bangkok (3 nights, 3–6 Jan, 14 guests)',city:'Bangkok',type:'air',id:'1381886214334363134',d:'bkk',name:'The Yellow House Poolvilla',area:'Bang Kapi – far east, 45–60 min to the old town',size:'4 bedrooms · 8 beds · 4 bathrooms',r:4.9,n:97,badge:'Superhost · budget',inr:30656,why:'Cheapest, with a private pool, but far from everything – every trip is a long ride.'},
+ {grp:'Airbnb – Krabi (2 nights, 6–8 Jan, 14 guests)',city:'Krabi',type:'air',id:'1561281810562628463',d:'kbv',name:'Bright Lotus, 7-bedroom pool villa',area:'Ao Nang',size:'7 bedrooms · 7 beds · 8 bathrooms',r:4.87,n:23,badge:'Superhost',inr:175135,why:'A room per family and a private pool. Check whether extra beds are given for 14.'},
+ {grp:'Airbnb – Krabi (2 nights, 6–8 Jan, 14 guests)',city:'Krabi',type:'air',id:'1771680336743366921',d:'kbv',name:'The Forest Pool Villa',area:'Ao Nang',size:'5 bedrooms · 10 beds · 4 bathrooms',r:5.0,n:3,badge:'Superhost · free cancellation',inr:116703,why:'Free cancellation, but only 3 reviews so far.'},
+ {grp:'Airbnb – Krabi (2 nights, 6–8 Jan, 14 guests)',city:'Krabi',type:'air',id:'1634800801316191708',d:'kbv',name:'Talardkao Balcony Boutique House',area:'Pak Nam, Krabi Town – about 30 min from Ao Nang',size:'5 bedrooms · 19 beds · 7 bathrooms',r:0,n:0,badge:'New – no reviews yet',inr:48514,why:'Cheapest and sleeps everyone easily, but in Krabi Town, not on the beach.'},
+ {grp:'Hotels – Bangkok (Siam, next to your Day 5 area)',city:'Bangkok',type:'hotel',name:'Novotel Bangkok on Siam Square',area:'Siam Square, 1–2 min walk to BTS Siam',size:'Family rooms · outdoor pool',rate:'4.5/5 from 3,014 reviews (Accor)',why:'Family-friendly 4-star right between Siam Paragon and MBK.',d:'bkk'},
+ {grp:'Hotels – Bangkok (Siam, next to your Day 5 area)',city:'Bangkok',type:'hotel',name:'Pathumwan Princess Hotel',area:'Next to MBK, Siam',size:'Large rooms and suites · pool',rate:'9.2/10 from 1,019 reviews (Expedia)',why:'Linked to MBK – easy for shopping and the Day 5 airport van.',d:'bkk'},
+ {grp:'Hotels – Bangkok (Siam, next to your Day 5 area)',city:'Bangkok',type:'hotel',name:'Centara Grand at CentralWorld',area:'Above CentralWorld, Ratchaprasong',size:'Pool · kids club',rate:'9.2/10 from 1,000 reviews (Expedia)',why:'Pricier, but Playmondo and CentralWorld are downstairs.',d:'bkk'},
+ {grp:'Hotels & cottages – Ao Nang',city:'Krabi',type:'hotel',name:'Aonang Villa Resort (Beachfront)',area:'On Ao Nang Beach',size:'2 big pools · beachfront',rate:'Families rate it 8.3/10 (Agoda)',why:'The one big resort right on the beach in central Ao Nang.',d:'kbv'},
+ {grp:'Hotels & cottages – Ao Nang',city:'Krabi',type:'hotel',name:'Ban Sainai Resort',area:'5 min ride from Ao Nang Beach',size:'Garden cottages · pool',rate:'9.3/10 from 311 reviews (Booking.com)',why:'Cottage-style stay in a quiet garden at a low price.',d:'kbv'},
+ {grp:'Hotels & cottages – Ao Nang',city:'Krabi',type:'hotel',name:'Holiday Inn Resort Krabi Ao Nang Beach',area:'Ao Nang Beach',size:'Kids club · family rooms',rate:'Called the most family-friendly in the area (Oyster)',why:'Easiest choice with several kids.',d:'kbv'},
+ {grp:'Hotels & cottages – Ao Nang',city:'Krabi',type:'hotel',name:'Peace Laguna Resort & Spa',area:'About 250 m from Ao Nang Beach',size:'3 pools · kids club',rate:'4.2/5 (Tripadvisor)',why:'Quiet, big grounds, below cliffs; not directly on the beach.',d:'kbv'}
+];

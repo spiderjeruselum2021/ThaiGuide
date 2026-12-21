@@ -101,7 +101,7 @@ h2{font-size:26px;line-height:1.1;margin:6px 0 4px}
 
 <style>
 #credit{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--red);color:#ffe2a8;text-align:center;font:500 12.5px/26px Prompt,sans-serif}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(8,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--mute);text-decoration:none;font-size:11.5px;line-height:1.1;text-align:center}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a[aria-current=page]{color:var(--red2);font-weight:600}
@@ -114,6 +114,8 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
  <a href="#eat"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>Eat</a>
  <a href="#mich"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Michelin</a>
  <a href="#places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places</a>
+ <a href="#top"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/></svg>Top rated</a>
+ <a href="#stay"><svg viewBox="0 0 24 24"><path d="M3 18v-7h18v7M3 14h18M6 11V8h5v3"/><path d="M3 18v2M21 18v2"/></svg>Stay</a>
  <a href="#family"><svg viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M4 21v-6a4 4 0 018 0v6M13.5 21v-4.5a3 3 0 016 0V21"/></svg>Kids &amp;<br>Travel</a>
  <a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9.5c0-1.5 1.3-2 3-2s3 .7 3 2-1.5 2-3 2.3-3 .9-3 2.2 1.3 2 3 2 3-.6 3-2M12 5.5v13"/></svg>Tools</a>
  <a href="#list"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>My list<span class="n" id="cnt" hidden></span></a>
@@ -170,6 +172,20 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
 .mcui{margin:0;color:var(--mute);font-size:14.5px}.mi{margin:0;font-size:14.5px;display:grid;grid-template-columns:52px 1fr;gap:6px}.mi span{color:var(--mute);font-weight:600}
 .mfit{margin:2px 0 0;font-size:14.5px;font-weight:600;color:var(--ok);background:light-dark(#e9f5ec,#1d3322);border-radius:8px;padding:6px 10px}
 nav a{font-size:11px}
+nav::-webkit-scrollbar{display:none}nav a{flex:0 0 calc(100% / 6.5);min-width:58px;scroll-snap-align:start}
+@media (min-width:700px){nav a{flex:1 1 0}}
+.tlist2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tlist2 li{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tlist2 li.inplan{border-left:5px solid var(--ok)}
+.rk{font:700 18px Prompt,sans-serif;color:var(--red2);min-width:36px}.tb{flex:1;min-width:0}.tn{font:600 17px Prompt,sans-serif}
+.tm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:3px 0;font-size:14px;color:var(--mute)}
+.trate{color:#00aa6c;letter-spacing:1px;font-size:13px}.trate b{color:var(--ink);letter-spacing:0;font-size:14.5px}
+.tb p{margin:4px 0;font-size:14.5px}.more{display:inline-block;margin:10px 0 4px;color:var(--red2);font-weight:600}
+.scard{background:var(--card);border:1px solid var(--line);border-left:5px solid #ff385c;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.scard.hotel{border-left-color:var(--gold)}.scard h3{margin:0;font-size:18px}.scard .row{margin:0}
+.stype{font:600 13px Prompt,sans-serif;color:var(--mute)}
+.sprice{background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--soft2)}.sprice b{font-size:19px}.sprice small{display:block;font-size:13.5px}
+.sall{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.sall a{flex:1 1 150px;text-align:center;padding:10px;border-radius:10px;border:1.5px solid #ff385c;color:light-dark(#d70466,#ff6b8a);font-weight:600;text-decoration:none}
 .info h3{margin:0 0 8px;font-size:19px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .trow:last-child{border:0}

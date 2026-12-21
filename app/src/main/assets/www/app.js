@@ -65,6 +65,23 @@ const V={
   <div class="mkey">${['b','s1','s2','s3'].map(k=>`<div>${badge(k)}<small>${MLEV[k][1]}</small></div>`).join('')}</div>
   ${grps.map(g=>{const A=L.filter(m=>m.grp===g);return A.length?`<h3 class="sec">${g}</h3>${g==='Indian fine dining'?'<p class="note" style="margin-top:0">Three of Bangkok’s starred restaurants are Indian. All are dinner tasting menus, so they need a swapped evening and a booking.</p>':''}<div class="mlist">${A.map(card).join('')}</div>`:''}).join('')||'<p class="empty">Nothing matches your search.</p>'}
   <p class="credit2">Source: MICHELIN Guide Thailand 2027 (guide.michelin.com). ฿ = budget, ฿฿ = moderate, ฿฿฿ = special occasion, ฿฿฿฿ = top-end.</p>`},
+ top(){const cities=Object.keys(TOPR).filter(c=>cityOk(c==='Bangkok'?'Bangkok':'Krabi'));
+  const stars=r=>r?`<span class="trate" aria-label="${r} out of 5">${'●'.repeat(Math.round(r))}${'○'.repeat(5-Math.round(r))} <b>${r.toFixed(1)}</b></span>`:'';
+  return `<h2>Top rated places</h2><p class="lead">Tripadvisor’s own ranking of each area’s top attractions (2026), based on traveller reviews. Green means it is already in your plan.</p>
+  ${cities.map(c=>{const L=TOPR[c].list.filter(match);return L.length?`<h3 class="sec">${c}</h3><ol class="tlist2">${L.map(x=>`<li class="${x.plan?'inplan':''}"><span class="rk">#${x.k}</span><div class="tb"><div class="tn">${esc(x.name)}</div><div class="tm">${stars(x.r)}${x.n?`<small>${x.n} reviews</small>`:''}<span class="tag">${esc(x.cat)}</span></div>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="acts">${mapA(x.name+' '+(c==='Bangkok'?'Bangkok':'Krabi'),'Map')}${x.plan?dayTag(x.plan):''}</div></div></li>`).join('')}</ol><a class="more" href="${TOPR[c].url}" target="_blank" rel="noopener">See the full list on Tripadvisor ↗</a>`:''}).join('')||'<p class="empty">Nothing matches your search.</p>'}`},
+ stay(){const grps=[...new Set(STAY.map(s=>s.grp))];const L=STAY.filter(s=>cityOk(s.city)&&match(s));
+  const air=s=>{const D=STAYDATES[s.d];return `https://www.airbnb.co.in/rooms/${s.id}?adults=14&check_in=${D[0]}&check_out=${D[1]}`};
+  const bk=s=>{const D=STAYDATES[s.d];return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(s.name+(s.city==='Krabi'?' Krabi':' Bangkok'))}&checkin=${D[0]}&checkout=${D[1]}&group_adults=14&no_rooms=5`};
+  const card=s=>{const D=STAYDATES[s.d];const pp=s.inr?Math.round(s.inr/D[2]/14/10)*10:0;return `<article class="scard ${s.type}"><div class="mtop"><span class="stype">${s.type==='air'?'Airbnb · whole home':'Hotel'}</span>${s.badge?`<span class="mprice">${esc(s.badge)}</span>`:''}</div>
+   <h3>${esc(s.name)}</h3><p class="mcui">${esc(s.area)}</p><p class="mi"><span>Size</span>${esc(s.size)}</p>
+   ${s.type==='air'?`<p class="mi"><span>Rating</span>${s.r?`★ ${s.r} (${s.n} reviews)`:'No reviews yet'}</p><div class="sprice"><b>₹${n(s.inr)}</b> for ${D[2]} nights, all fees<small>≈ ₹${n(pp)} a person a night · ≈ ฿${n(Math.round(s.inr/rate/100)*100)}</small></div>`:`<p class="mi"><span>Rating</span>${esc(s.rate)}</p>`}
+   <p class="row">${esc(s.why)}</p>
+   <div class="acts">${s.type==='air'?`<a class="map" href="${air(s)}" target="_blank" rel="noopener">Open on Airbnb ↗</a>`:`<a class="map" href="${bk(s)}" target="_blank" rel="noopener">Prices for your dates ↗</a>${mapA(s.name+(s.city==='Krabi'?' Krabi':' Bangkok'),'Map')}`}</div></article>`};
+  return `<h2>Where to stay</h2><p class="lead">For a group of 14. Bangkok: 3 nights, check in <b>Sun 3 Jan</b> so beds are ready when you land at 3:50 am on the 4th. Krabi: 2 nights, 6–8 Jan. No room needed on Fri 8 – keep your luggage in the van.</p>
+  <div class="note">Airbnb prices were checked on 21 Dec for exactly these dates and 14 guests; homes get booked fast at New Year. Ask each host to confirm late-night self check-in and that there is a bed for all 14.</div>
+  <div class="sall"><a href="https://www.airbnb.co.in/s/Bangkok--Thailand/homes?checkin=2027-01-03&checkout=2027-01-06&adults=14" target="_blank" rel="noopener">All Bangkok homes for 14 ↗</a><a href="https://www.airbnb.co.in/s/Ao-Nang--Krabi--Thailand/homes?checkin=2027-01-06&checkout=2027-01-08&adults=14" target="_blank" rel="noopener">All Ao Nang homes for 14 ↗</a></div>
+  ${grps.map(g=>{const A=L.filter(s=>s.grp===g);return A.length?`<h3 class="sec">${g}</h3>${/Krabi \(/.test(g)?'<p class="note" style="margin-top:0">Only a handful of Ao Nang homes take 14. Two neighbouring villas for 7 each, or 5–6 hotel rooms, give far more choice.</p>':''}<div class="mlist">${A.map(card).join('')}</div>`:''}).join('')||'<p class="empty">Nothing matches your search.</p>'}
+  <p class="credit2">Ratings: Airbnb, Accor, Expedia, Agoda, Booking.com, Oyster and Tripadvisor, as shown on each card. Prices and availability change daily.</p>`},
  buy(){const cats=[...new Set(BUY.map(b=>b.cat))];const Sx=STORES.find(x=>x.k===shop);
   const L=BUY.filter(b=>cityOk(b.city)&&(sub.buy==='All'||b.cat===sub.buy)&&(!Sx||Sx.re.test(b.where))&&match(b));
   const counts=STORES.map(x=>[x,BUY.filter(b=>cityOk(b.city)&&x.re.test(b.where)).length]).filter(c=>c[1]>1).sort((a,b)=>b[1]-a[1]);
@@ -106,13 +123,14 @@ const V={
   ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
 };
 
-const TABS=['buy','eat','mich','places','family','tools','list','trip'];
+const TABS=['buy','eat','mich','places','top','stay','family','tools','list','trip'];
 const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'buy'};
 function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
 function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
  $('countdown').textContent=i>=0?`Day ${i+1} of ${DAYS.length}${unlocked?' · '+DAYS[i].t.split('· ')[1]:''}`:dd>0?`Bangkok & Krabi · 4–8 Jan 2027 · ${dd} day${dd===1?'':'s'} to go`:'Bangkok & Krabi pocket guide';}
 function render(){const t=tab();$('view').innerHTML=V[t]();
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ {const nv=$('nav'),ac=nv.querySelector('[aria-current]');if(ac&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:ac.offsetLeft-nv.clientWidth/2+ac.offsetWidth/2});}
  $('cities').style.display=['trip','tools','list','family'].includes(t)?'none':'';
  const c=Object.keys(saved).length,el=$('cnt');el.hidden=!c;el.textContent=c;
  if(t==='tools')conv('thb');}
