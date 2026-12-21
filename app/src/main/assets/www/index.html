@@ -101,7 +101,7 @@ h2{font-size:26px;line-height:1.1;margin:6px 0 4px}
 
 <style>
 #credit{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:5;background:var(--red);color:#ffe2a8;text-align:center;font:500 12.5px/26px Prompt,sans-serif}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(8,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--mute);text-decoration:none;font-size:11.5px;line-height:1.1;text-align:center}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a[aria-current=page]{color:var(--red2);font-weight:600}
@@ -112,6 +112,7 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
 <nav id="nav" aria-label="Sections">
  <a href="#buy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Buy</a>
  <a href="#eat"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 01-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>Eat</a>
+ <a href="#mich"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Michelin</a>
  <a href="#places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places</a>
  <a href="#family"><svg viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M4 21v-6a4 4 0 018 0v6M13.5 21v-4.5a3 3 0 016 0V21"/></svg>Kids &amp;<br>Travel</a>
  <a href="#tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9.5c0-1.5 1.3-2 3-2s3 .7 3 2-1.5 2-3 2.3-3 .9-3 2.2 1.3 2 3 2 3-.6 3-2M12 5.5v13"/></svg>Tools</a>
@@ -158,6 +159,17 @@ nav .n{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);col
 .tchk input{width:20px;height:20px;accent-color:var(--red2);margin:0}
 .tchk label:has(input:checked){background:var(--soft)}
 .tbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tbtn .save[data-armed]{background:var(--red2);color:#fff}
+.mkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}.mkey div{display:flex;flex-direction:column;gap:3px}.mkey small{color:var(--mute);font-size:13px}
+.mlev{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:6px;font:600 13.5px Prompt,sans-serif;color:#fff;background:#b3121f;border-radius:8px;padding:3px 9px;align-self:flex-start}
+.mlev b{font-size:12px;letter-spacing:1px}.mlev.bib{background:light-dark(#9c1420,#c23540)}.mlev.bib b{background:#fff;color:#9c1420;border-radius:4px;padding:0 4px;font-size:10.5px}
+.mlist{display:flex;flex-direction:column;gap:12px}
+.mcard{background:var(--card);border:1px solid var(--line);border-left:5px solid #b3121f;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.mfit.no{color:var(--soft2);background:var(--soft)}
+.mcard.none{border-left-color:var(--line)}.mcard h3{margin:0;font-size:19px}.mcard .row{margin:0}
+.mtop{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.mprice{font:600 14px Prompt,sans-serif;color:var(--soft2);background:var(--soft);border-radius:8px;padding:2px 8px}
+.mcui{margin:0;color:var(--mute);font-size:14.5px}.mi{margin:0;font-size:14.5px;display:grid;grid-template-columns:52px 1fr;gap:6px}.mi span{color:var(--mute);font-weight:600}
+.mfit{margin:2px 0 0;font-size:14.5px;font-weight:600;color:var(--ok);background:light-dark(#e9f5ec,#1d3322);border-radius:8px;padding:6px 10px}
+nav a{font-size:11px}
 .info h3{margin:0 0 8px;font-size:19px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .trow:last-child{border:0}

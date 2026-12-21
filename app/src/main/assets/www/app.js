@@ -52,6 +52,19 @@ const V={
   <section class="info"><h3>Flights (all non-stop)</h3>${FLIGHTS.map(f=>`<div class="trow"><b>${esc(f[1])}</b><span>${esc(f[0])}</span><small>${esc(f[2])} · ${esc(f[3])}</small></div>`).join('')}</section>
   <section class="info"><h3>Travel-time check</h3>${TT.map(t=>`<div class="trow"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small${/Tightest/.test(t[2])?' style="color:var(--red2);font-weight:600"':''}>${esc(t[2])}</small></div>`).join('')}</section>
   <button class="save" data-relock="1" style="margin-top:6px">Lock trip plan</button><p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences). Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
+ mich(){const grps=['Fits your plan','Indian fine dining','Krabi'];const L=MICH.filter(m=>cityOk(m.city)&&match(m));
+  const badge=l=>l?`<span class="mlev ${l==="b"?"bib":l}">${l==='b'?'<b aria-hidden="true">BIB</b>':'<b aria-hidden="true">'+'★'.repeat(+l[1])+'</b>'}${MLEV[l][0]}</span>`:'';
+  const card=m=>`<article class="mcard ${m.lev||'none'}"><div class="mtop">${badge(m.lev)}${m.price?`<span class="mprice">${esc(m.price)}</span>`:''}</div>
+   <h3>${esc(m.name)}</h3>${m.cui?`<p class="mcui">${esc(m.cui)}</p>`:''}
+   <p class="row">${esc(m.order)}</p>
+   ${m.area?`<p class="mi"><span>Where</span>${esc(m.area)}</p>`:''}${m.hours?`<p class="mi"><span>Open</span>${esc(m.hours)}</p>`:''}
+   ${m.fit?`<p class="mfit ${m.day&&m.lev!=="s1"?"":"no"}">${esc(m.fit)}</p>`:''}
+   ${m.tips.length?`<div class="tags">${m.tips.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
+   ${m.mq?`<div class="acts">${mapA(m.mq,'Google Maps')}${thBtn(m.th,m.name)}${m.day?dayTag(m.day):''}</div>`:''}</article>`;
+  return `<h2>MICHELIN picks</h2><p class="lead">From the new MICHELIN Guide Thailand 2027, chosen for where you will be each day. Opening hours change, so check Google Maps on the day.</p>
+  <div class="mkey">${['b','s1','s2','s3'].map(k=>`<div>${badge(k)}<small>${MLEV[k][1]}</small></div>`).join('')}</div>
+  ${grps.map(g=>{const A=L.filter(m=>m.grp===g);return A.length?`<h3 class="sec">${g}</h3>${g==='Indian fine dining'?'<p class="note" style="margin-top:0">Three of Bangkok’s starred restaurants are Indian. All are dinner tasting menus, so they need a swapped evening and a booking.</p>':''}<div class="mlist">${A.map(card).join('')}</div>`:''}).join('')||'<p class="empty">Nothing matches your search.</p>'}
+  <p class="credit2">Source: MICHELIN Guide Thailand 2027 (guide.michelin.com). ฿ = budget, ฿฿ = moderate, ฿฿฿ = special occasion, ฿฿฿฿ = top-end.</p>`},
  buy(){const cats=[...new Set(BUY.map(b=>b.cat))];const Sx=STORES.find(x=>x.k===shop);
   const L=BUY.filter(b=>cityOk(b.city)&&(sub.buy==='All'||b.cat===sub.buy)&&(!Sx||Sx.re.test(b.where))&&match(b));
   const counts=STORES.map(x=>[x,BUY.filter(b=>cityOk(b.city)&&x.re.test(b.where)).length]).filter(c=>c[1]>1).sort((a,b)=>b[1]-a[1]);
@@ -93,7 +106,7 @@ const V={
   ${all.length?grp('To buy',b)+grp('To eat',all.filter(o=>o.id[0]==='e'))+grp('To visit',all.filter(o=>o.id[0]==='p')):'<p class="empty">Nothing saved yet. Tap “+ My list” on any card.</p>'}`}
 };
 
-const TABS=['buy','eat','places','family','tools','list','trip'];
+const TABS=['buy','eat','mich','places','family','tools','list','trip'];
 const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'buy'};
 function applyDisplay(){$('view').style.zoom=fs;document.documentElement.toggleAttribute('data-hc',!!hc);}
 function header(){const td=today(),now=new Date(),dd=Math.round((new Date(2027,0,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),i=DAYS.findIndex(x=>x.d===td);
