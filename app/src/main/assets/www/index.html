@@ -186,6 +186,9 @@ nav::-webkit-scrollbar{display:none}nav a{flex:0 0 calc(100% / 6.5);min-width:58
 .stype{font:600 13px Prompt,sans-serif;color:var(--mute)}
 .sprice{background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--soft2)}.sprice b{font-size:19px}.sprice small{display:block;font-size:13.5px}
 .sall{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.sall a{flex:1 1 150px;text-align:center;padding:10px;border-radius:10px;border:1.5px solid #ff385c;color:light-dark(#d70466,#ff6b8a);font-weight:600;text-decoration:none}
+.pg{border-top:1px solid var(--line)}.pg summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font:600 16.5px Prompt,sans-serif}.pg summary small{color:var(--mute);font-weight:400}
+.xl{border-top:1px solid var(--line);padding:10px 0}.xl b{font:600 16.5px Prompt,sans-serif}.xl p{margin:4px 0}
+.bigtr{display:block;margin:6px auto 12px;text-align:center;color:inherit;font:600 16px Prompt,sans-serif;text-decoration:underline}
 .info h3{margin:0 0 8px;font-size:19px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .trow:last-child{border:0}
@@ -244,7 +247,7 @@ nav::-webkit-scrollbar{display:none}nav a{flex:0 0 calc(100% / 6.5);min-width:58
 #big .be{font-size:20px;color:var(--mute)}
 #big button{height:52px;padding:0 26px;border-radius:14px;border:0;background:var(--red2);color:#fff;font:600 17px Prompt,sans-serif;cursor:pointer}
 </style>
-<div id="big" role="dialog" aria-modal="true" aria-label="Show this to someone"><div class="be">Please show this to the driver or shopkeeper</div><div class="bt" lang="th" id="bigT"></div><div class="be" id="bigE"></div><button id="bigX">Close</button></div>
+<div id="big" role="dialog" aria-modal="true" aria-label="Show this to someone"><div class="be">Please show this to the driver or shopkeeper</div><div class="bt" lang="th" id="bigT"></div><div class="be" id="bigE"></div><a id="bigTr" class="bigtr" href="#" target="_blank" rel="noopener">🔊 Hear it in Google Translate ↗</a><button id="bigX">Close</button></div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
