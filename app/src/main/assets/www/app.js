@@ -41,17 +41,21 @@ function travHTML(){const tot=trav.length,cnt=k=>trav.filter(t=>t.c[k]).length,h
 function updTrav(focusSel){saveTrav();const el=$('trav');if(!el)return;el.outerHTML=travHTML();if(focusSel)document.querySelector(focusSel)?.focus();}
 const V={
  trip(){if(!unlocked)return `<section class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h2>Trip plan is locked</h2><p class="lead">Enter the password to see the day-by-day plan and flights.</p><form id="lockf"><label for="pw">Password</label><input id="pw" type="password" autocomplete="off" autocapitalize="none" required><button class="go" type="submit">Unlock</button><p id="pwerr" class="pwerr" role="alert"></p></form></section>`;
-  const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?0:i;}
-  const D=DAYS[day],now=new Date(),isToday=D.d===td,nm=now.getHours()*60+now.getMinutes();
-  const nextIdx=isToday?D.stops.findIndex(s=>mins(s[0])>=nm-30):-1;
-  const L=D.stops.filter(s=>!q()||JSON.stringify(s).toLowerCase().includes(q()));
-  return `<div class="days" role="group" aria-label="Choose a day">${DAYS.map((x,i)=>`<button data-day="${i+1}" aria-pressed="${i===day}" class="${x.d===td?'today':''}" aria-label="Day ${i+1}, ${x.lab} January${x.d===td?', today':''}"><b>Day ${i+1}</b>${x.lab}</button>`).join('')}</div>
-  <div class="dayhead"><h2>${esc(D.t)}</h2><p>${esc(D.s)} · ${esc(D.city)}${isToday?' · Today':''}</p></div>
+  const td=today();if(day==null){const i=DAYS.findIndex(x=>x.d===td);day=i<0?-1:i;}
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const tl=(D,n)=>{const isToday=D.d===td,nextIdx=isToday?D.stops.findIndex(s=>mins(s[0])>=nm-30):-1;
+   const L=D.stops.filter(s=>!q()||JSON.stringify(s).toLowerCase().includes(q()));
+   if(day<0&&!L.length)return '';
+   return `<div class="dayhead" id="d${n+1}"><h2>${esc(D.t)}</h2><p>${esc(D.s)} · ${esc(D.city)}${isToday?' · Today':''}</p></div>
+  <ol class="tl">${L.map(s=>{const o=s[3]||{},i=D.stops.indexOf(s);return `<li class="st ${i===nextIdx?'next':''} ${nextIdx>=0&&i<nextIdx?'past':''}"><div class="t">${esc(s[0])}</div><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(s[1])}" loading="lazy">`:''}<div class="cb"><h3>${esc(s[1])}</h3>${o.kid?'<div class="tags"><span class="tag v">Kids</span></div>':''}${s[2]?(o.warn?`<div class="warn">${esc(s[2])}</div>`:`<div class="row">${esc(s[2])}</div>`):''}${o.mq||o.th?`<div class="acts">${o.mq?mapA(o.mq,'Google Maps'):''}${thBtn(o.th,s[1])}</div>`:''}</div></div></li>`}).join('')||'<p class="empty">Nothing matches your search on this day.</p>'}</ol>`};
+  const body=day<0?(DAYS.map(tl).join('')||'<p class="empty">Nothing matches your search.</p>'):tl(DAYS[day],day);
+  return `<div class="days" role="group" aria-label="Choose a day"><button data-day="0" aria-pressed="${day<0}" aria-label="All days, the whole trip"><b>All</b>3–8 Jan</button>${DAYS.map((x,i)=>`<button data-day="${i+1}" aria-pressed="${i===day}" class="${x.d===td?'today':''}" aria-label="Day ${i+1}, ${x.lab} January${x.d===td?', today':''}"><b>Day ${i+1}</b>${x.lab}</button>`).join('')}</div>
+  ${day<0?'<div class="dayhead"><h2>Whole trip · 3–8 January</h2><p>Sun 3: FD 125 leaves Guwahati 11:40 pm · Phuket 4–5 Jan · Bangkok 5–8 Jan · home Fri 8 at 10 pm</p></div>':''}
   ${travHTML()}
-  <ol class="tl">${L.map(s=>{const o=s[3]||{},i=D.stops.indexOf(s);return `<li class="st ${i===nextIdx?'next':''} ${nextIdx>=0&&i<nextIdx?'past':''}"><div class="t">${esc(s[0])}</div><div class="c">${o.img?`<img src="img/${o.img}.jpg" alt="${esc(s[1])}" loading="lazy">`:''}<div class="cb"><h3>${esc(s[1])}</h3>${o.kid?'<div class="tags"><span class="tag v">Kids</span></div>':''}${s[2]?(o.warn?`<div class="warn">${esc(s[2])}</div>`:`<div class="row">${esc(s[2])}</div>`):''}${o.mq||o.th?`<div class="acts">${o.mq?mapA(o.mq,'Google Maps'):''}${thBtn(o.th,s[1])}</div>`:''}</div></div></li>`}).join('')||'<p class="empty">Nothing matches your search on this day.</p>'}</ol>
+  ${body}
   <section class="info"><h3>Flights (all non-stop)</h3>${FLIGHTS.map(f=>`<div class="trow"><b>${esc(f[1])}</b><span>${esc(f[0])}</span><small>${esc(f[2])} · ${esc(f[3])}</small></div>`).join('')}</section>
   <section class="info"><h3>Travel-time check</h3>${TT.map(t=>`<div class="trow"><span>${esc(t[0])}</span><b>${esc(t[1])}</b><small${/Tightest/.test(t[2])?' style="color:var(--red2);font-weight:600"':''}>${esc(t[2])}</small></div>`).join('')}</section>
-  <button class="save" data-relock="1" style="margin-top:6px">Lock trip plan</button><p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences). Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
+  <button class="save" data-relock="1" style="margin-top:6px">Lock trip plan</button><p class="credit2">Trip photos: Wikimedia Commons (Creative Commons licences) and Unsplash. Opening hours checked Dec 2026; re-check the Grand Palace the day before.</p>`},
  mich(){const grps=['Fits your plan','Indian fine dining','Phuket splurges'];const L=MICH.filter(m=>cityOk(m.city)&&match(m));
   const badge=l=>l?`<span class="mlev ${l==="b"?"bib":l}">${l==='b'?'<b aria-hidden="true">BIB</b>':'<b aria-hidden="true">'+'★'.repeat(+l[1])+'</b>'}${MLEV[l][0]}</span>`:'';
   const card=m=>`<article class="mcard ${m.lev||'none'}"><div class="mtop">${badge(m.lev)}${m.price?`<span class="mprice">${esc(m.price)}</span>`:''}</div>
